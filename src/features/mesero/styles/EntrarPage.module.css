@@ -142,8 +142,7 @@
   font-weight: 600;
 }
 
-.entrada {
-  composes: campo from "../../personal/CampoConIcono.module.css";
+  .entrada {
   --fondo-campo: #f7faf9;
   position: relative;
   display: flex;
@@ -178,6 +177,7 @@
   color: var(--texto);
   caret-color: var(--acento);
   font: inherit;
+  box-shadow: inset 0 0 0 100px var(--fondo-campo);
 }
 
 .entrada input::placeholder {
