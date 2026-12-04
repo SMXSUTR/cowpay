@@ -9,6 +9,7 @@
   color: #172620;
 }
 
+/* El ancho máximo limita la tarjeta. clamp reduce el espacio interior en móvil hasta el mínimo indicado. */
 .contenedor {
   display: flex;
   flex-direction: column;
@@ -49,6 +50,7 @@ label.formularios {
   background: var(--fondo-campo);
 }
 
+/* El foco se ve alrededor de todo el campo, incluido el espacio para el icono. */
 .contenedorFormulario:focus-within {
   outline: 2px solid #08776c;
   outline-offset: -1px;
@@ -124,6 +126,7 @@ a.formularios:hover {
   color: #06524b;
 }
 
+/* Muestra el contorno en el botón y el enlace al navegar con el teclado. */
 .boton:focus-visible,
 a.formularios:focus-visible {
   outline: 2px solid #08776c;

@@ -6,6 +6,7 @@
 }
 
 /* Panel izquierdo */
+/* El degradado oscurece sobre todo la parte baja de la foto para que el texto se pueda leer. */
 .presentacion {
   display: flex;
   flex-direction: column;
@@ -119,6 +120,7 @@
 }
 
 /* Ancho máximo del formulario */
+/* El límite de 420 px evita que crezcan demasiado los campos aunque sobre espacio. */
 .contenido {
   width: 100%;
   max-width: 420px;
@@ -205,6 +207,7 @@
 }
 
 /* Caja del campo con el ícono a la izquierda */
+/* composes añade CampoConIcono, que mantiene el fondo cuando el navegador llena el campo. */
 .entradaConIcono {
   composes: campo from "../../personal/CampoConIcono.module.css";
   display: flex;
@@ -330,6 +333,7 @@
 }
 
 /* Celular */
+/* Apila la imagen y el formulario. Oculta la lista de beneficios para reducir el desplazamiento. */
 @media (max-width: 768px) {
   .page {
     grid-template-columns: 1fr;

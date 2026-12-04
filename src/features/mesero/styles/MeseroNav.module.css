@@ -53,6 +53,7 @@
   background: var(--color-agua-marina);
 }
 
+/* En escritorio, el margen automático empuja el restaurante y la salida al pie del menú. */
 .nombreRestaurante {
   display: flex;
   flex-direction: column;
@@ -146,6 +147,7 @@
     opacity: 0;
     visibility: hidden;
     transform: translateX(-100%);
+    /* Retrasa el cambio de visibilidad hasta que termina la animación de cierre. */
     transition: transform 280ms, opacity 200ms ease,
       visibility 0s linear 280ms;
     pointer-events: none;
@@ -211,6 +213,7 @@
   }
 
 }
+/* Compacta el texto y los espacios para conservar el menú lateral en tabletas. */
 @media (min-width: 768px) and (max-width: 1100px) {
   .nav {
     min-height: 0;

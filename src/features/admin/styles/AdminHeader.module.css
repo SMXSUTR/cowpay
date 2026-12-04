@@ -2,6 +2,7 @@
    Contenedor del menú lateral: logo + navegación
    ========================================================= */
 
+/* `display: flex` ordena el logo y `AdminNav`. En escritorio van uno debajo del otro en la barra lateral. */
 .header {
   display: flex;
   flex-direction: column;
@@ -14,6 +15,7 @@
   border-right: 1px solid #e2e8f0;
 }
 
+/* El logo usa el ancho disponible hasta 150 px. `height: auto` conserva sus proporciones. */
 .logo {
   display: block;
   width: 100%;
@@ -23,6 +25,7 @@
 
 /* Celular: barra superior con logo y botón hamburguesa */
 @media (max-width: 767px) {
+  /* Por debajo de 768 px, la cabecera cambia a una fila para colocar el logo al lado del botón de menú. */
   .header {
     flex-direction: row;
     align-items: center;

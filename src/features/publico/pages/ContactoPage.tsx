@@ -2,6 +2,7 @@
 import styles from "../styles/ContactoPage.module.css";
 
 export function ContactoPage() {
+  // NavPublico y FooterPublico se montan en el layout. Aquí solo va el contenido de contacto pendiente.
   return (
     <main className={styles.page}>
       <h1>Contacto visual</h1>

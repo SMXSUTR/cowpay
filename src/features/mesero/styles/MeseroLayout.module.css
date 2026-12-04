@@ -1,3 +1,4 @@
+/* La altura del área visible limita el panel para que solo el contenido tenga su propio desplazamiento. */
 .layout {
   display: flex;
   height: 100vh;
@@ -21,6 +22,7 @@
   padding: 24px;
 }
 
+/* Coloca la navegación arriba y permite que se muestre el menú móvil sobre el contenido. */
 @media (max-width: 767px) {
   .layout {
     flex-direction: column;

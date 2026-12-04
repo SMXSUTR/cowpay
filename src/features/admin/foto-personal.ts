@@ -6,6 +6,7 @@ export async function prepararFotoPersonal(archivo: File) {
     throw new Error("Elige una imagen JPG, PNG o WebP.");
   }
 
+  // El límite se publica en kilobytes para el formulario. La comparación con `File.size` se hace en bytes.
   const limite = LIMITE_FOTO_PERSONAL_KB * 1024;
   if (archivo.size <= limite) return archivo;
 
@@ -18,6 +19,7 @@ export async function prepararFotoPersonal(archivo: File) {
 
     const ladoMayor = Math.max(imagen.width, imagen.height);
     for (const lado of [512, 384, 256]) {
+      // Se reduce el lado mayor y se aplica la misma escala a ambos ejes para conservar las proporciones.
       const escala = Math.min(1, lado / ladoMayor);
       lienzo.width = Math.max(1, Math.round(imagen.width * escala));
       lienzo.height = Math.max(1, Math.round(imagen.height * escala));
@@ -28,6 +30,7 @@ export async function prepararFotoPersonal(archivo: File) {
         return new File([foto], "foto.webp", { type: foto.type });
       }
     }
+  // El mapa de bits se libera incluso si una de las conversiones falla o devuelve antes.
   } finally {
     imagen.close();
   }

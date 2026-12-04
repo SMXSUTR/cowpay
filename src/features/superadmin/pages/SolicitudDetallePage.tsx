@@ -6,6 +6,7 @@ type SuperadminOperacionCowpaySolicitudesIdPageProps = {
 
 // El identificador viene de la URL y da contexto a la maqueta de aprobación.
 export function SolicitudDetallePage({ id }: SuperadminOperacionCowpaySolicitudesIdPageProps) {
+  // El `id` individualiza la pantalla. El resto del contenido es de muestra y las operaciones siguen pendientes.
   return (
     <main className={styles.page}>
       <h1>Aprobar/rechazar localmente</h1>

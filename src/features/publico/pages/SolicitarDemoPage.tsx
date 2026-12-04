@@ -2,6 +2,7 @@
 import styles from "../styles/SolicitarDemoPage.module.css";
 
 export function SolicitarDemoPage() {
+  // El layout público rodea esta vista. Todavía no se capturan datos de contacto ni se envían a un servicio.
   return (
     <main className={styles.page}>
       <h1>Formulario de solicitud de demostración</h1>

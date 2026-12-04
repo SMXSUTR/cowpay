@@ -3,4 +3,6 @@ import { authMesero } from "../../../../../server/auth/mesero";
 
 // Esta ruta recibe las llamadas de Better Auth bajo /api/auth/mesero y las pasa al servidor de autenticacion.
 // El segmento [...all] entrega a Better Auth las subrutas de acceso y sesión de mesero.
+// Por ejemplo, POST /api/auth/mesero/sign-in/email recibe los datos del login.
+// toNextJsHandler conecta esa petición con la configuración de Better Auth de este cargo.
 export const { GET, POST } = toNextJsHandler(authMesero);

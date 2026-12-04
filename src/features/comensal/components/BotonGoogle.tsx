@@ -22,6 +22,7 @@ const textos = {
 };
 
 function explicarError(codigo?: string) {
+  // Los códigos de retorno vienen de Google o Better Auth. La interfaz los presenta como instrucciones para continuar.
   if (!codigo) return "";
   if (codigo === "access_denied") return "Cancelaste el acceso con Google. Puedes intentarlo de nuevo.";
   if (codigo === "state_mismatch" || codigo === "state_invalid" || codigo === "state_not_found") {
@@ -41,6 +42,7 @@ export function BotonGoogle({ habilitado, modo = "entrar", errorGoogle, classNam
   async function continuar() {
     if (!habilitado || enviando) return;
 
+    // RegistroPage pasa una comprobación de términos aquí; entrar y vincular pueden omitirla.
     const errorValidacion = validar?.();
     if (errorValidacion) {
       setMensaje(errorValidacion);
@@ -62,6 +64,7 @@ export function BotonGoogle({ habilitado, modo = "entrar", errorGoogle, classNam
 
     // Better Auth devuelve la URL de Google con disableRedirect; navegamos cuando la respuesta trae una URL válida.
     try {
+      // Vincular añade Google a una sesión existente. Entrar y registrar inician el acceso social.
       const { data, error } = modo === "vincular"
         ? await authComensalClient.linkSocial(opciones, peticion)
         : await authComensalClient.signIn.social(opciones, peticion);
@@ -75,6 +78,7 @@ export function BotonGoogle({ habilitado, modo = "entrar", errorGoogle, classNam
     }
 
     setMensaje("No pudimos conectar con Google. Inténtalo de nuevo.");
+    // Si el flujo no redirige, quitar el estado de envío vuelve a habilitar el botón.
     setEnviando(false);
   }
 

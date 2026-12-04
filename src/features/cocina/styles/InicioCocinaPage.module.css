@@ -32,6 +32,7 @@
   margin: 0;
 }
 
+/* div + div selecciona los contadores precedidos inmediatamente por otro contador para añadirles una línea divisoria. */
 .contadores div + div {
   padding-left: 32px;
   border-left: 1px solid #e5e7eb;
@@ -73,6 +74,7 @@
 }
 
 /* Columnas del tablero */
+/* Las tres columnas empiezan a la misma altura y pueden terminar a alturas distintas según sus pedidos. */
 .tablero {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -157,6 +159,7 @@
 }
 
 /* Tablet: ajustes de tamaño */
+/* Apila los estados para mantener legible cada tarjeta cuando ya no caben tres columnas. */
 @media (max-width: 1024px) {
   .tablero {
     grid-template-columns: 1fr;
@@ -174,6 +177,7 @@
     align-items: stretch;
   }
 
+  /* En móvil los contadores pasan a una cuadrícula de dos columnas sin las líneas divisorias. */
   .contadores {
     display: grid;
     grid-template-columns: repeat(2, 1fr);

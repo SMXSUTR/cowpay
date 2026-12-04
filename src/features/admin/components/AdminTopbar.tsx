@@ -9,6 +9,7 @@ export async function AdminTopbar() {
   // Los nombres salen de la sesión y del restaurante asociado. Las imágenes son de ejemplo.
   const { nombreAdministrador, nombreRestaurante } = await obtenerIdentidadAdmin();
 
+  // El layout incluye esta barra en cada página privada. El componente obtiene los datos en el servidor.
   return (
     <div className={styles.barra}>
       {/* Izquierda: restaurante */}
@@ -26,6 +27,7 @@ export async function AdminTopbar() {
         </div>
       </div>
 
+      {/* La campana es un control visual. Todavía no abre una lista de notificaciones. */}
       {/* Derecha: campana y usuario */}
       <div className={styles.usuario}>
       <button type="button" className={styles.campana} aria-label="Notificaciones">

@@ -4,6 +4,7 @@ import styles from "../styles/EntrarPage.module.css";
 
 // Panel izquierdo con la foto del login de caja.
 export function PresentacionCaja() {
+  // EntrarPage coloca esta sección junto al formulario. Ambos comparten el mismo módulo de estilos.
   return (
     <section className={styles.presentacion}>
       {/* Logo en versión clara para que se vea sobre la foto */}

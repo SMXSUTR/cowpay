@@ -14,6 +14,7 @@ import recuperar from "../styles/RecuperarPage.module.css";
 import restablecer from "../styles/RestablecerPage.module.css";
 
 export function RestablecerPage({ token }: { token?: string }) {
+  // La ruta obtiene token desde la URL. Este estado se activa solo cuando Better Auth confirma el cambio.
   const [claveActualizada, setClaveActualizada] = useState(false);
 
   async function guardarClave(datos: FormData) {
@@ -44,6 +45,7 @@ export function RestablecerPage({ token }: { token?: string }) {
           className={recuperar.logo}
         />
         <div className={styles.contenido}>
+          {/* El resultado exitoso tiene prioridad, después viene el formulario con token y por último el aviso para pedir otro enlace. */}
           {claveActualizada ? (
             <>
               <h1 id="titulo-restablecer">Contraseña actualizada</h1>

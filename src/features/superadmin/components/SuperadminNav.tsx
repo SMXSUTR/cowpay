@@ -35,6 +35,7 @@ const enlaces = [
 
 export function SuperadminNav({ nombre, correo, cerrarSesion }: SuperadminNavProps) {
   const pathname = usePathname();
+  // Se toman hasta dos palabras para el avatar. `Array.from` permite obtener el primer carácter incluso si ocupa más de una unidad UTF-16.
   const iniciales = nombre.trim().split(/\s+/).slice(0, 2)
     .map((palabra) => Array.from(palabra)[0]).join("").toLocaleUpperCase("es-CO");
 
@@ -74,6 +75,7 @@ export function SuperadminNav({ nombre, correo, cerrarSesion }: SuperadminNavPro
           </span>
         </div>
 
+        {/* Aunque el menú se ejecuta en el navegador, este formulario invoca la acción de servidor que recibió de `SuperadminHeader`. */}
         <form action={cerrarSesion}>
           <button type="submit" className={styles.logout}>
             <LogOut size={16} aria-hidden="true" />

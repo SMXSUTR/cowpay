@@ -11,6 +11,7 @@ type ModeloPersonal = "Mesero" | "Cocina" | "Cajero";
 // Reutiliza el flujo de acceso con tablas, rutas y cookies independientes para cada cargo.
 function configurarAccesoPersonal(modelo: ModeloPersonal, area: string, cargo: CargoPersonal) {
   return betterAuth({
+    // Para caja, la URL empieza por /api/auth/caja y el nombre de su cookie por cowpay-caja.
     basePath: `/api/auth/${area}`,
     advanced: { cookiePrefix: `cowpay-${area}` },
     // Conecta Better Auth con PostgreSQL por medio de Prisma.
@@ -18,6 +19,7 @@ function configurarAccesoPersonal(modelo: ModeloPersonal, area: string, cargo: C
       provider: "postgresql",
       transaction: true,
     }),
+    // restauranteId vincula la cuenta al negocio. input: false protege el estado de la cuenta.
     user: {
       modelName: modelo,
       additionalFields: {
@@ -25,8 +27,10 @@ function configurarAccesoPersonal(modelo: ModeloPersonal, area: string, cargo: C
         activo: { type: "boolean", required: false, defaultValue: true, input: false },
       },
     },
+    // Con modelo="Cajero", estos nombres apuntan a CredencialCajero y SessionCajero.
     account: { modelName: `Credencial${modelo}` },
     session: { modelName: `Session${modelo}`, ...duracionSesionCowPay },
+    // Better Auth espera la consulta antes de abrir la sesión. Si devuelve false, el usuario no entra.
     databaseHooks: {
       session: {
         create: {
@@ -44,6 +48,7 @@ function configurarAccesoPersonal(modelo: ModeloPersonal, area: string, cargo: C
   });
 }
 
+// Los archivos mesero.ts, cocina.ts y caja.ts toman su configuración de este objeto.
 export const accesosPersonal = {
   mesero: {
     auth: configurarAccesoPersonal("Mesero", "mesero", "MESERO"),

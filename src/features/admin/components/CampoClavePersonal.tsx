@@ -12,6 +12,7 @@ export function CampoClavePersonal({
   // Cada instancia tiene su propio ID y alterna la visibilidad sin cambiar la contraseña escrita.
   const id = useId();
   const [visible, setVisible] = useState(false);
+  // `nombre` es la clave que leerá la acción en `FormData`. `requerido` distingue el alta de un cambio opcional.
   return (
     <div className={styles.campoClave}>
       <label htmlFor={id}>{etiqueta}</label>

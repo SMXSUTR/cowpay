@@ -12,6 +12,7 @@ function leerRestaurante(datos: FormData) {
   const nit = datos.get("nit");
   if (typeof nombre !== "string" || typeof nit !== "string") return null;
 
+  // La validación también rechaza valores que tenían solo espacios, aunque el navegador enviara ambos campos.
   const datosLimpios = { nombre: nombre.trim(), nit: nit.trim() };
   return datosLimpios.nombre && datosLimpios.nit ? datosLimpios : null;
 }
@@ -29,6 +30,7 @@ export async function crearRestaurante(datos: FormData) {
   const restaurante = leerRestaurante(datos);
   if (!restaurante) redirect(`${listado}/nuevo?error=campos`);
 
+  // `FormularioRestaurante` envía nombre y NIT. Prisma devuelve el ID que usa la redirección hacia la ficha creada.
   const { id } = await prisma.restaurante.create({
     data: restaurante,
     select: { id: true },
@@ -41,6 +43,7 @@ export async function editarRestaurante(id: string, datos: FormData) {
   const restaurante = leerRestaurante(datos);
   if (!restaurante) redirect(`${listado}/${id}?error=campos`);
 
+  // El ID lo vincula la ruta de detalle con `bind`. El formulario aporta solamente los datos del negocio.
   await prisma.restaurante.update({ where: { id }, data: restaurante });
   volverAFicha(id, "guardado");
 }

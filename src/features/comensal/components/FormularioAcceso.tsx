@@ -15,6 +15,7 @@ type FormularioAccesoProps = {
 };
 
 type ErrorCampo = { campo: string; mensaje: string };
+// El contexto es el espacio compartido donde CampoAcceso y la casilla de términos leen si hay un error para su id.
 const ContextoErrorCampo = createContext<ErrorCampo | null>(null);
 
 export function useErrorCampo(campo: string) {
@@ -55,6 +56,7 @@ export function FormularioAcceso({
   const [enviando, setEnviando] = useState(false);
   const [errorCampo, setErrorCampo] = useState<ErrorCampo | null>(null);
 
+  // Al mostrar un error del campo se borra el aviso general y se mueve el foco al campo que requiere atención.
   function marcarCampo(campo: HTMLInputElement, mensaje: string) {
     setErrorCampo({ campo: campo.id, mensaje });
     setMensaje("");
@@ -62,6 +64,8 @@ export function FormularioAcceso({
   }
 
   async function revisarFormulario(evento: SubmitEvent<HTMLFormElement>) {
+    // React llama esta función en onSubmit. Evitamos que el navegador recargue
+    // la página para poder validar y enviar el formulario desde JavaScript.
     evento.preventDefault();
     if (enviando) return;
 
@@ -73,7 +77,10 @@ export function FormularioAcceso({
       return;
     }
 
+    // FormData reúne los valores usando el atributo name de cada campo.
+    // Por ejemplo, el login luego lee datos.get("identificador").
     const datos = new FormData(formulario);
+    // Registro y restablecimiento comparan las dos contraseñas antes de enviarlas.
     if (
       confirmarClave &&
       datos.get("password") !== datos.get("confirmarClave")
@@ -90,15 +97,18 @@ export function FormularioAcceso({
     setEnviando(true);
 
     try {
-      // Cada operación devuelve null si tuvo éxito o un texto para mostrar si falló.
+      // En el login, alEnviar es iniciarSesion. await espera el resultado de
+      // esa función mientras el botón muestra el estado de carga.
       const errorEnvio = await alEnviar(datos);
       setError(errorEnvio !== null);
       setMensaje(errorEnvio ?? "");
+      // ?.() ejecuta la función solo si la pantalla la proporcionó.
       if (errorEnvio === null) alCompletar?.();
     } catch {
       setError(true);
       setMensaje("No se pudo completar la solicitud. Inténtalo de nuevo.");
     } finally {
+      // Vuelve a habilitar el botón tanto si la petición termina bien como si falla.
       setEnviando(false);
     }
   }
@@ -109,6 +119,7 @@ export function FormularioAcceso({
       method="post"
       noValidate
       onChange={(evento) => {
+        // Al corregir el campo señalado se borra su error. Escribir en otro campo conserva el aviso original.
         if (evento.target instanceof HTMLInputElement && evento.target.id === errorCampo?.campo) {
           setErrorCampo(null);
         }

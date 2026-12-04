@@ -18,6 +18,7 @@ export type AdministradoresRestauranteProps = {
   cambiarEstadoAdmin: (id: string, activo: boolean) => Promise<void>;
 };
 
+// Los códigos que dejan las acciones en la URL se traducen en confirmaciones o alertas de la ficha.
 const confirmacionesAdmin = new Map([
   ["creado", "Administrador creado."],
   ["editado", "Cambios guardados."],
@@ -73,6 +74,7 @@ export function AdministradoresRestaurante({
                   </span>
                 )}
               </div>
+              {/* `null` representa una cuenta cuya disponibilidad no se pudo leer. En ese caso la ficha omite sus controles de gestión. */}
               {cuenta.activo !== null && (
                 <div className={estilos.accionesCuenta}>
                   <details open={editarAdminId === cuenta.id}>
@@ -102,6 +104,7 @@ export function AdministradoresRestaurante({
         </ul>
       )}
 
+      {/* Cuando la migración está aplicada se habilita el alta. `crearAdmin` ya está vinculado al restaurante de la ficha. */}
       {gestionDisponible && (
         <form action={crearAdmin} className={estilos.altaAdmin}>
           <fieldset className={styles.grupo}>

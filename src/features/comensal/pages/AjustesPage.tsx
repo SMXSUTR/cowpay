@@ -4,6 +4,7 @@ import { BotonCerrarSesion } from "../components/BotonCerrarSesion";
 import { BotonGoogle } from "../components/BotonGoogle";
 import styles from "../styles/InicioComensalPage.module.css";
 
+// La ruta de ajustes aporta nombre, correo y estado de Google después de verificar la sesión; la vista no vuelve a consultarlos.
 type AjustesPageProps = {
   nombre: string;
   correo: string;
@@ -21,6 +22,7 @@ export function AjustesPage({ nombre, correo, googleHabilitado, googleVinculado,
         <h2 id="titulo-perfil">Datos de la cuenta</h2>
         <p>{nombre}</p>
         <p>{correo}</p>
+        {/* Si Google se configuró, la vista muestra el estado de la vinculación o el botón que la inicia. */}
         {googleHabilitado && (
           googleVinculado ? <p>Cuenta de Google vinculada.</p> : (
             <BotonGoogle

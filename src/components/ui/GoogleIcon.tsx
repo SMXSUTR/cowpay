@@ -1,6 +1,7 @@
 // El botón aporta el texto accesible. El logotipo se dibuja aparte y se oculta al lector de pantalla.
 export function GoogleIcon() {
   return (
+    // viewBox define las coordenadas internas. width y height fijan el tamaño visible.
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 128 128"
@@ -8,6 +9,7 @@ export function GoogleIcon() {
       height={20}
       aria-hidden="true"
     >
+      {/* Cada path dibuja una parte del mismo logotipo. fill le da su color. */}
       <path
         d="M27.585,64c0-4.157,0.69-8.143,1.923-11.881L7.938,35.648C3.734,44.183,1.366,53.801,1.366,64c0,10.191,2.366,19.802,6.563,28.332l21.558-16.503C28.266,72.108,27.585,68.137,27.585,64"
         fill="#FBBC05"

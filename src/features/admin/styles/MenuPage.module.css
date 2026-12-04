@@ -3,6 +3,7 @@
   padding: 24px;
 }
 
+/* La regla alcanza a los títulos `h1` dentro de esta vista. El margen superior empieza en cero porque `.page` ya da espacio. */
 .page h1 {
   margin-top: 0;
 }

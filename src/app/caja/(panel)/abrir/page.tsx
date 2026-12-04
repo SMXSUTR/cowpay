@@ -5,5 +5,6 @@ import { requerirSesionCaja } from "../../../../server/auth/caja";
 export default async function Page() {
   const { user } = await requerirSesionCaja();
 
+  // AbrirCajaPage recibe solo el nombre que muestra junto al formulario de apertura.
   return <AbrirCajaPage nombreCajero={user.name} />;
 }

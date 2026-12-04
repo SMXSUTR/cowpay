@@ -34,9 +34,11 @@ export const resumenTurnoEjemplo = {
 };
 
 // Después de estos minutos, el pedido se marca como pasado de tiempo.
+// El tablero usa el mismo umbral para su contador que TarjetaPedido para el color del reloj.
 export const MINUTOS_LIMITE = 15;
 
 // Cinco pedidos de ejemplo repartidos en las tres columnas.
+// InicioCocinaPage usa esta lista como estado inicial del tablero.
 export const pedidosEjemplo: PedidoCocina[] = [
   {
     id: 249,

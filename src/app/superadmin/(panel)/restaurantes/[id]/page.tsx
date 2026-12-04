@@ -12,6 +12,7 @@ type PageProps = {
 };
 
 async function obtenerAdministradores(restauranteId: string) {
+  // `restauranteId` limita las cuentas que se leen, y `select` limita las columnas enviadas a la vista de administradores.
   const consulta = {
     where: { restauranteId },
     orderBy: [{ name: "asc" }, { email: "asc" }],
@@ -37,6 +38,7 @@ async function obtenerAdministradores(restauranteId: string) {
 export default async function Page({ params, searchParams }: PageProps) {
   await requerirSesionSuperadmin();
 
+  // El segmento `[id]` llega en `params`. Si Prisma no encuentra ese ID, la ficha responde con `notFound`.
   const { id } = await params;
 
   const restaurante = await prisma.restaurante.findUnique({
@@ -48,6 +50,7 @@ export default async function Page({ params, searchParams }: PageProps) {
     notFound();
   }
 
+  // La carga de administradores y la lectura de resultados de la URL se esperan juntas antes de armar las props.
   const [administradores, { error, resultado, admin, editarAdmin: editarAdminId }] =
     await Promise.all([obtenerAdministradores(id), searchParams]);
 

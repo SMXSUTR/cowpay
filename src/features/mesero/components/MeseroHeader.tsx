@@ -15,6 +15,7 @@ export function MeseroHeader() {
           height={65}
           className={styles.logo}
         />
+      {/* MeseroNav maneja la selección de la ruta y la apertura del menú móvil. */}
       <MeseroNav />
     </header>
   );

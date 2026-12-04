@@ -22,6 +22,7 @@ export function NuevoRestaurantePage({
         <h1>Agregar restaurante</h1>
       </header>
 
+      {/* Al omitir la prop `restaurante`, el formulario abre campos vacíos y muestra la acción de crear. */}
       <FormularioRestaurante guardar={crearRestaurante} faltanCampos={faltanCampos} />
     </main>
   );

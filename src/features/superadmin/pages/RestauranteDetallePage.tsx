@@ -31,6 +31,7 @@ export function RestauranteDetallePage({
   faltanCampos,
   resultadoRestaurante,
 }: RestauranteDetallePageProps) {
+  // El estado determina la insignia y el formulario que se ofrece. La baja pide confirmación y la reactivación se envía directamente.
   const activo = restaurante.estado === "ACTIVO";
   const confirmacionRestaurante = confirmacionesRestaurante.get(resultadoRestaurante ?? "");
 
@@ -70,6 +71,7 @@ export function RestauranteDetallePage({
         </section>
       </div>
 
+      {/* Se expanden las props de administradores, que incluyen cuentas, resultados y sus propias acciones de servidor. */}
       <AdministradoresRestaurante {...administradores} />
     </main>
   );

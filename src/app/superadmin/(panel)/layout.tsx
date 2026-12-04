@@ -9,7 +9,9 @@ type LayoutProps = { children: ReactNode };
 
 // El grupo (panel) exige una sesión de superadmin y comparte la navegación entre las vistas privadas.
 export default async function Layout({ children }: LayoutProps) {
+  // La sesión de Superadmin entrega el nombre y el correo que aparecen en `SuperadminHeader`.
   const { user } = await requerirSesionSuperadmin();
+  // `children` representa la página activa. `.shell` coloca su contenido junto a la navegación común.
   return (
     <div className={styles.shell}>
       <SuperadminHeader nombre={user.name} correo={user.email} />

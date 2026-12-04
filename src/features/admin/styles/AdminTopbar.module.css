@@ -3,6 +3,7 @@
    Colores: texto #111827 | texto suave #6b7280 | borde #e2e8f0
    ========================================================= */
 
+/* Flexbox deja la identidad del restaurante a un lado y la campana con el usuario al otro. */
 .barra {
   display: flex;
   align-items: center;
@@ -20,6 +21,7 @@
   gap: 12px;
 }
 
+/* La misma clase redondea las imágenes del restaurante y de la cuenta, que reciben tamaños distintos desde el componente. */
 .foto {
   border-radius: 50%;
   object-fit: cover;
@@ -38,6 +40,7 @@
   font-size: 12px;
 }
 
+/* La cuadrícula centra el icono dentro de un control de 40 por 40 px. */
 .campana {
   display: grid;
   place-items: center;

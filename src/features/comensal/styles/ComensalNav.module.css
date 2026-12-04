@@ -1,4 +1,5 @@
 /* Permite que los enlaces del recorrido de prueba pasen a otra línea cuando falta espacio. */
+/* ComensalNav aplica esta clase al nav. Flex pone los enlaces en fila y flex-wrap permite otra fila sin perder los 16 px de separación. */
 .nav {
   display: flex;
   flex-wrap: wrap;

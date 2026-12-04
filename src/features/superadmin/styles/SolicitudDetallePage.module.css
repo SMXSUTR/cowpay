@@ -3,6 +3,7 @@
   padding: 24px;
 }
 
+/* La regla solo afecta al título dentro de `.page`. Quita su margen superior para conservar los 24 px del contenedor. */
 .page h1 {
   margin-top: 0;
 }

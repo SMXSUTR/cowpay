@@ -3,6 +3,7 @@ import { ReceiptText } from "lucide-react";
 import styles from "../styles/InicioComensalPage.module.css";
 
 export function HistorialPage() {
+  // La ruta verifica la sesión antes de abrir la vista. El aria-labelledby vincula la tarjeta a su encabezado «Visitas y recibos».
   return (
     <main className={styles.page}>
       <header className={styles.titulo}><h1>Historial</h1></header>

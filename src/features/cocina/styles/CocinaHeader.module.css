@@ -44,6 +44,7 @@
 }
 
 /* Lado derecho: conectado, hora, perfil y salir */
+/* El margen automático conserva el acceso al perfil y la salida al extremo derecho en escritorio. */
 .estado {
   display: flex;
   align-items: center;
@@ -125,6 +126,7 @@
 }
 
 /* Pantallas pequeñas (celular) */
+/* En móvil la barra permite varias filas para que los controles no se aprieten. */
 @media (max-width: 768px) {
   .header {
     flex-wrap: wrap;

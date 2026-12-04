@@ -41,6 +41,7 @@ export function NosotrosPage() {
           </p>
         </article>
 
+        {/* Las imágenes se leen desde /media/publico. Los textos alternativos describen cada foto al lector de pantalla. */}
         <figure className={styles.galeria}>
           <img
             className={styles.fotoPrincipal}
@@ -57,6 +58,7 @@ export function NosotrosPage() {
           />
         </figure>
       </section>
+      {/* Cada tarjeta conserva juntos el nombre, rol y aporte de la persona. Los datos se editan en esta misma sección. */}
       <section className={styles.equipo}>
         <h2>El equipo</h2>
         <p>

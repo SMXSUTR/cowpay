@@ -14,6 +14,7 @@ export const alertasInventario = [
   { nombre: "Aguacate", detalle: "Totalmente agotado", nivel: "critico" },
 ];
 
+// `as const` conserva los estados como valores literales para que `InicioAdminPage` pueda traducirlos a clases CSS.
 export const ordenesRecientes = [
   { numero: "#1084", platos: "Arepa de choclo con queso x2, Limonada de coco x2", total: "$38,000 COP", metodo: "CowPay PSE", estado: "Completado" },
   { numero: "#1083", platos: "Picada mixta familiar x1, Arepa reina pepiada x2", total: "$75,000 COP", metodo: "CowPay Visa", estado: "Completado" },
@@ -22,6 +23,7 @@ export const ordenesRecientes = [
   { numero: "#1080", platos: "Picada familiar x1, Gaseosa Colombiana 1.5L", total: "$110,000 COP", metodo: "CowPay PSE", estado: "Completado" },
 ] as const;
 
+// Cada elemento aporta el nombre, el número ficticio de pedidos y la ruta de su imagen para el ranking.
 export const platosMasVendidos = [
   { nombre: "Arepa de choclo con queso", pedidos: 48, foto: "/media/admin/arepa-choclo.jpeg" },
   { nombre: "Arepa reina pepiada", pedidos: 36, foto: "/media/admin/arepa-reina-pepiada.jpeg" },

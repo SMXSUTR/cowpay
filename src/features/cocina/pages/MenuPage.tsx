@@ -5,6 +5,7 @@ import styles from "../styles/MenuPage.module.css";
 export function MenuPage() {
   return (
     <main className={styles.page}>
+      {/* El acceso Marcar agotados del tablero lleva aquí. Todavía no se modifica el menú. */}
       <h1>Consulta de platos</h1>
       <p>Responsable: Santiago Evanz</p>
       <p>Aquí mostraremos: consulta de platos</p>

@@ -1,4 +1,5 @@
 /* Tarjeta compartida por recuperación y restablecimiento. En móvil muestra la presentación encima y oculta el logo repetido. */
+/* La cuadrícula centra la tarjeta cuando cabe. 100svh toma la altura visible con las barras del navegador abiertas. */
 .page {
   display: grid;
   min-height: 100svh;
@@ -8,6 +9,7 @@
   color: #202520;
 }
 
+/* La tarjeta ocupa el ancho disponible hasta 496 px. clamp mantiene el espacio interior entre 22 y 36 px. */
 .tarjeta {
   width: 100%;
   max-width: 496px;
@@ -24,6 +26,7 @@
   margin: 18px 0 24px;
 }
 
+/* RecuperarPage añade solicitud para ajustar el espacio entre etiqueta y campo que lee EntrarPage.module.css. */
 .solicitud {
   --espacio-etiqueta: 9px;
 }
@@ -36,6 +39,7 @@
   display: none;
 }
 
+/* Desde 960 px hacia abajo, la tarjeta va arriba y pierde el borde. Aparece la cabecera de acceso en su lugar. */
 @media (width <= 960px) {
   .page {
     place-items: start center;
@@ -61,6 +65,7 @@
   }
 }
 
+/* En horizontal y con poca altura, se reduce el hueco de arriba para acercar el formulario. */
 @media (width <= 960px) and (max-height: 500px) and (orientation: landscape) {
   .tarjeta {
     padding-top: 16px;

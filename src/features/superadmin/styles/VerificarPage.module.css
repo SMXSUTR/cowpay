@@ -3,6 +3,7 @@
   padding: 24px;
 }
 
+/* El selector limita el ajuste al `h1` de esta pantalla. Los márgenes del resto del panel no se ven afectados. */
 .page h1 {
   margin-top: 0;
 }

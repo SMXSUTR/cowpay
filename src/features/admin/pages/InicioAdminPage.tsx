@@ -4,6 +4,7 @@ import Link from "next/link";
 import { alertasInventario, ordenesRecientes, platosMasVendidos, resumenDelDia } from "../datosEjemploInicio";
 import styles from "../styles/InicioAdminPage.module.css";
 
+// Cada estado de pedido selecciona una clase del CSS Module para darle un estilo distinto.
 const claseEstado = {
   Completado: styles.completado,
   Procesando: styles.procesando,
@@ -29,6 +30,7 @@ export function InicioAdminPage({
         </p>
       </header>
 
+      {/* La alerta solo se muestra si hay solicitudes que atender y enlaza directamente con esa bandeja. */}
       {solicitudesPendientes > 0 && (
         <p>
           <Link href="/admin/personal#solicitudes">
@@ -119,6 +121,7 @@ export function InicioAdminPage({
                 </tr>
               </thead>
               <tbody>
+                {/* `map` convierte cada orden de ejemplo en una fila. El número de orden identifica la fila para React. */}
                 {ordenesRecientes.map(({ numero, platos, total, metodo, estado }) => (
                   <tr key={numero}>
                     <td className={styles.numeroOrden}>{numero}</td>

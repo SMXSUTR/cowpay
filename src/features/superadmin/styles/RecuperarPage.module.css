@@ -17,6 +17,7 @@
   background: #fff7ed;
 }
 
+/* La tarjeta se adapta al ancho disponible hasta 440 px. Flexbox ordena el logo, los textos y el formulario en columna. */
 .tarjeta {
   display: flex;
   flex-direction: column;
@@ -81,6 +82,7 @@
   font-size: 15px;
 }
 
+/* `:focus` resalta la entrada activa al pulsarla o al llegar con el teclado. */
 .campo input:focus {
   border-color: #f97316;
   outline: 2px solid rgb(249 115 22 / 20%);
@@ -101,6 +103,7 @@
   background: #ea580c;
 }
 
+/* La pantalla desactiva el botón mientras envía el correo. Este selector muestra que la acción está en espera. */
 .boton:disabled {
   cursor: wait;
   opacity: 0.7;
@@ -120,6 +123,7 @@
   text-decoration: underline;
 }
 
+/* En móvil la cuadrícula se reduce a una columna y oculta la imagen que acompaña el formulario. */
 @media (max-width: 768px) {
   .pagina {
     grid-template-columns: 1fr;

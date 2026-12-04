@@ -9,6 +9,7 @@ import styles from "../styles/RecuperarPage.module.css";
 const auth = createAuthClient({ basePath: "/api/auth/superadmin" });
 
 export function RecuperarPage() {
+  // El estado de React muestra el resultado en la misma pantalla y deshabilita el botón mientras se envía la solicitud.
   const [mensaje, setMensaje] = useState("");
   const [enviando, setEnviando] = useState(false);
 
@@ -22,6 +23,7 @@ export function RecuperarPage() {
     setEnviando(true);
 
     try {
+      // El cliente llama a Better Auth, que administra el token de recuperación. `redirectTo` indica dónde continuará el usuario.
       const { error } = await auth.requestPasswordReset({
         email,
         redirectTo: `${window.location.origin}/superadmin/restablecer`,

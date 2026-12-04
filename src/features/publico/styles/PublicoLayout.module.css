@@ -1,4 +1,5 @@
 /* Estilos compartidos del encabezado, el contenido y el pie. Define una altura de respaldo para la portada mientras se mide el encabezado. */
+/* Flex en columna apila NavPublico, la página y FooterPublico. 100svh alcanza al menos la altura visible. */
 .layout {
   --alto-encabezado-publico: 69px;
   min-height: 100svh;
@@ -6,6 +7,7 @@
   flex-direction: column;
 }
 
+/* flex: 1 rellena el espacio sobrante para que el pie quede abajo cuando la página contiene poco texto. */
 .contenido {
   flex: 1;
 }
@@ -15,6 +17,7 @@
   border-bottom: 1px solid #efefef;
 }
 
+/* El encabezado y el interior del pie comparten un ancho máximo de 1200 px con espacio a ambos lados. */
 .barra,
 .footerInterior {
   width: min(100% - 48px, 1200px);
@@ -66,6 +69,7 @@
   color: var(--color-de-nav-publico);
 }
 
+/* El enlace cambia de color al pasar el ratón y también cuando NavPublico le asigna aria-current="page". */
 .nav a:hover,
 .nav a[aria-current="page"] {
   color: var(--color-de-hover-nav-publico);
@@ -102,6 +106,7 @@
   padding-block: 42px 26px;
 }
 
+/* La cuadrícula del pie deja más espacio a la marca y reparte el resto por igual entre los tres menús. */
 .footerGrilla {
   display: grid;
   grid-template-columns: 1.65fr repeat(3, 1fr);
@@ -113,6 +118,7 @@
 }
 
 /* La línea diagonal pasa por el espacio entre la w y la P. */
+/* El fondo blanco se recorta primero a la silueta del logo con mask; clip-path limita el blanco a la parte izquierda. */
 .footerMarca .marca::after {
   position: absolute;
   inset: 0;
@@ -149,6 +155,7 @@
   color: #fff;
 }
 
+/* Cada menú del pie quita las viñetas y separa sus enlaces con gap en vez de dar un margen a cada uno. */
 .footerGrupo ul {
   display: grid;
   gap: 12px;
@@ -175,6 +182,7 @@
   font-size: 0.8125rem;
 }
 
+/* El contorno muestra el foco del teclado. En el pie se aclara para que destaque sobre el fondo oscuro. */
 .header :focus-visible,
 .footer :focus-visible {
   outline: 2px solid var(--color-verde-para-los-botones);
@@ -185,6 +193,7 @@
   outline-color: #8ed779;
 }
 
+/* Hasta 1220 px, menú y accesos pasan a filas y cada grupo puede partirse en varias líneas. */
 @media (max-width: 1220px) {
   .layout {
     --alto-encabezado-publico: 97px;
@@ -225,6 +234,7 @@
   }
 }
 
+/* En móvil la marca queda sobre el menú y los botones de acceso se separan con una línea. */
 @media (max-width: 520px) {
   .layout {
     --alto-encabezado-publico: 160px;
@@ -257,6 +267,7 @@
   }
 }
 
+/* Hasta 720 px, el pie usa dos columnas y la marca ocupa el ancho de ambas. */
 @media (max-width: 720px) {
   .barra,
   .footerInterior {

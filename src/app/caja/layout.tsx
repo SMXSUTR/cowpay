@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 // Las páginas de caja son privadas: se le pide a Google que no las muestre.
+// La regla del buscador aplica a todo el segmento. La sesión se valida en (panel)/layout.tsx.
 export const metadata = { robots: { index: false, follow: false } };
 
 type LayoutProps = { children: ReactNode };

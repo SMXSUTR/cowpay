@@ -17,6 +17,7 @@ import registro from "../styles/RegistroPage.module.css";
 import { authComensalClient } from "../auth-client";
 
 async function crearCuenta(datos: FormData) {
+  // Es el límite de espera del navegador, que puede vencer aunque el servidor siga procesando la creación.
   const limite = AbortSignal.timeout(25_000);
 
   try {
@@ -32,6 +33,7 @@ async function crearCuenta(datos: FormData) {
 
     limite.throwIfAborted();
 
+    // Los códigos de Better Auth permiten distinguir un usuario repetido de un correo duplicado.
     if (error?.code === "USERNAME_IS_ALREADY_TAKEN") {
       return "Ese nombre de usuario ya está en uso.";
     }
@@ -76,6 +78,7 @@ function TerminosRegistro({ referencia }: { referencia: Ref<HTMLInputElement> })
 }
 
 export function RegistroPage({ googleHabilitado, errorGoogle }: { googleHabilitado: boolean; errorGoogle?: string }) {
+  // Este estado cambia la pantalla de edición por la confirmación. La referencia permite comprobar los términos desde BotonGoogle.
   const [cuentaCreada, setCuentaCreada] = useState(false);
   const terminos = useRef<HTMLInputElement>(null);
 
@@ -98,6 +101,7 @@ export function RegistroPage({ googleHabilitado, errorGoogle }: { googleHabilita
                   id="titulo-registro"
                   tabIndex={-1}
                   ref={(titulo) => {
+                    // Al aparecer la confirmación, lleva el foco al título para anunciar el cambio de pantalla.
                     titulo?.focus();
                   }}
                 >

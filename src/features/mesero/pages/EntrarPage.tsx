@@ -32,6 +32,7 @@ export function EntrarPage() {
     const datos = new FormData(evento.currentTarget);
     const email = String(datos.get("correo") ?? "").trim();
     const password = String(datos.get("password") ?? "");
+    // Una casilla marcada llega como “on” al formulario y se convierte en un booleano.
     const rememberMe = datos.get("mantenerSesion") === "on";
 
     setMensaje("");
@@ -198,6 +199,7 @@ export function EntrarPage() {
             <button className={styles.boton} type="submit" disabled={enviando}>
               {enviando ? "Iniciando sesión…" : "Iniciar sesión"}
             </button>
+            {/* Anuncia la espera sin agregar otro texto visible junto al botón. */}
             <span className={styles.soloLectores} role="status">
               {enviando ? "Iniciando sesión" : ""}
             </span>

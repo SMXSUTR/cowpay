@@ -12,6 +12,7 @@ export const authCocina = accesosPersonal.cocina.auth;
 export const requerirSesionCocina = cache(async () => {
   const session = await authCocina.api.getSession({ headers: await headers() });
 
+  // El objeto user incluye activo porque personal.ts lo declara como campo adicional.
   if (!session || !session.user.activo) {
     redirect("/cocina/login");
   }
@@ -20,6 +21,7 @@ export const requerirSesionCocina = cache(async () => {
 });
 
 // Consulta el nombre del restaurante al que pertenece la cuenta de cocina.
+// El panel entrega el ID de su sesión y se consulta el nombre para mostrarlo.
 export const consultarRestauranteCocina = cache(async (restauranteId: string) =>
   prisma.restaurante.findUnique({
     where: { id: restauranteId },

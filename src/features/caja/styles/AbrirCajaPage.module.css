@@ -6,6 +6,7 @@
 }
 
 /* Tarjeta blanca centrada */
+/* El ancho máximo mantiene juntos los campos y la advertencia en pantallas amplias. */
 .tarjeta {
   width: 100%;
   max-width: 520px;
@@ -77,6 +78,7 @@
   font: inherit;
 }
 
+/* El signo y el número se ven como un solo campo. El borde exterior indica el foco. */
 .entradaPesos:focus-within,
 .campo select:focus {
   border-color: var(--color-verde-para-los-botones);
@@ -136,6 +138,7 @@
 }
 
 /* Pantallas pequeñas (celular) */
+/* Reduce los márgenes y el espacio interior para dar más ancho al formulario en móvil. */
 @media (max-width: 768px) {
   .page {
     padding: 24px 16px;

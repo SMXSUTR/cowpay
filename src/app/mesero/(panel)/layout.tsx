@@ -16,6 +16,7 @@ export default async function MeseroLayout({ children }: MeseroLayoutProps) {
       <aside className={styles.sidebar}>
         <MeseroHeader />
       </aside>
+      {/* children contiene la pantalla actual y MeseroHeader permanece en la barra lateral. */}
       <div className={styles.content}>{children}</div>
     </div>
   );

@@ -5,6 +5,7 @@ import styles from "../styles/PerfilPage.module.css";
 export function PerfilPage() {
   return (
     <main className={styles.page}>
+      {/* CocinaHeader enlaza a esta pantalla desde el nombre de la cuenta. */}
       <h1>Perfil</h1>
       <p>Responsable: Santiago Evanz</p>
       <p>Aquí mostraremos: perfil</p>

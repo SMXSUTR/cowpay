@@ -7,6 +7,7 @@ import styles from "../../../features/mesero/styles/RecuperarPage.module.css";
 export const metadata = { robots: { index: false, follow: false }, referrer: "no-referrer" };
 
 export default async function Page({
+  // Next.js entrega los valores de la URL. Por ejemplo, ?estado=listo&cargo=CAJA.
   searchParams,
 }: {
   searchParams: Promise<{ token?: string; estado?: string; cargo?: string }>;
@@ -14,10 +15,12 @@ export default async function Page({
   const { token, estado, cargo } = await searchParams;
   // La pantalla revisa el formato. La acción confirma vigencia y uso del enlace en la base.
   const valido = typeof token === "string" && /^[A-Za-z0-9_-]{43}$/.test(token);
+  // El cargo se valida antes de usarlo para armar el enlace de regreso.
   const ruta = esCargoPersonal(cargo) ? `${cargosPersonal[cargo].ruta}/login` : "/login";
 
   return (
     <main className={styles.page}>
+      {/* bind fija el token como primer argumento. Al enviar, Next pasa FormData como segundo argumento. */}
       {valido ? (
         <form className={styles.contenedor} action={completarRestablecimientoPersonal.bind(null, token)}>
           <h1 className={styles.formularios}>Elige una contraseña nueva</h1>

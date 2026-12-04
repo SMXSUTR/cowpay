@@ -80,11 +80,13 @@
 }
 
 
+/* La cuadrícula separa el campo del botón y se usa tanto para solicitar como para cambiar una contraseña. */
 .formulario {
   display: grid;
   gap: 16px;
 }
 
+/* La confirmación y el error comparten tamaño y relleno. Cada clase aplica sus propios colores. */
 .mensaje,
 .error {
   margin: 0;
@@ -147,6 +149,7 @@
   background: #6d28d9;
 }
 
+/* Durante el envío, el atributo `disabled` cambia el color y da una pista visual de espera. */
 .boton:disabled {
   opacity: 0.65;
   cursor: wait;

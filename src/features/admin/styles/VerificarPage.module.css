@@ -3,6 +3,7 @@
   padding: 24px;
 }
 
+/* El `h1` se ajusta solo si está dentro de `.page`. Así el relleno del contenedor marca el primer espacio. */
 .page h1 {
   margin-top: 0;
 }

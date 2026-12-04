@@ -3,6 +3,7 @@
   padding: 24px;
 }
 
+/* El selector aplica solo al título que está dentro de `.page`. Quita el margen de arriba para que el relleno de 24 px marque el inicio. */
 .page h1 {
   margin-top: 0;
 }

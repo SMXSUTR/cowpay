@@ -1,4 +1,5 @@
 /* Estilos compartidos por las pantallas de acceso. Incluye la presentación, los campos, los avisos y la adaptación a pantallas pequeñas. */
+/* La cuadrícula reparte el ancho en 39 partes para la presentación y 61 para el formulario. 100svh toma la altura visible. */
 .page {
   display: grid;
   grid-template-columns: minmax(0, 39fr) minmax(0, 61fr);
@@ -7,6 +8,7 @@
   color: #202520;
 }
 
+/* Flex en columna apila el logo y las ventajas. clamp deja crecer el espacio interior con la pantalla dentro de los límites indicados. */
 .presentacion {
   display: flex;
   flex-direction: column;
@@ -20,6 +22,7 @@
   margin-top: 8px;
 }
 
+/* El signo > selecciona solo los hijos directos de contenido; estos textos se alinean con el enlace de pie. */
 .pieAcceso,
 .contenido > .crearCuenta,
 .contenido > .avisoGoogle {
@@ -34,6 +37,7 @@
   padding-inline-start: 7px;
 }
 
+/* El signo + selecciona el pie solo si viene justo después del texto para crear cuenta, para acercarlos. */
 .crearCuenta + .pieAcceso {
   margin-top: -8px;
 }
@@ -68,6 +72,7 @@
   margin-top: 48px;
 }
 
+/* El bloque de texto se centra con márgenes verticales automáticos. El máximo de 390 px limita el largo de las líneas. */
 .descripcion {
   max-width: 390px;
   margin: auto 0;
@@ -90,6 +95,7 @@
   line-height: 1.5;
 }
 
+/* Cada ventaja alinea su icono y su texto en una fila de la lista. El icono tiene tamaño fijo y el texto puede ocupar varias líneas. */
 .beneficios {
   display: grid;
   gap: 18px;
@@ -130,6 +136,7 @@
   line-height: 1.45;
 }
 
+/* Centra el bloque del formulario en su mitad. contenido lo deja crecer hasta 440 px aunque la columna sea más ancha. */
 .acceso {
   display: flex;
   align-items: center;
@@ -156,12 +163,14 @@
   text-underline-offset: 3px;
 }
 
+/* La cuadrícula apila lo que recibe FormularioAcceso: campos, botón y aviso. gap deja la misma separación entre sus piezas. */
 .formulario {
   display: grid;
   gap: 15px;
   margin-top: 24px;
 }
 
+/* minmax(0, 1fr) permite encoger la columna del campo. La variable de separación la puede ajustar cada pantalla de acceso. */
 .campo {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -174,6 +183,7 @@
   font-weight: 700;
 }
 
+/* Flex pone en fila el icono, el input y, cuando existe, el botón del ojo. El contenedor dibuja el borde común. */
 .entradaConIcono {
   --fondo-entrada: #fff;
   display: flex;
@@ -186,10 +196,12 @@
   background: var(--fondo-entrada);
 }
 
+/* :focus-within cambia el fondo cuando tiene el foco el campo o algún control dentro de esa caja. */
 .entradaConIcono:focus-within {
   --fondo-entrada: #fafcfa;
 }
 
+/* :has selecciona el contenedor cuando el navegador rellenó el input. :is reconoce las dos formas de detectar el autorrelleno. */
 .entradaConIcono:has(input:is(:autofill, :-webkit-autofill)) {
   --fondo-entrada: #e8f0fe;
 }
@@ -225,6 +237,7 @@
   color: #596459;
 }
 
+/* El input toma el espacio libre de la fila y usa el color del contenedor para que el borde parezca una sola pieza. */
 .entradaConIcono input {
   flex: 1;
   min-width: 0;
@@ -243,6 +256,7 @@
   color: #596459;
 }
 
+/* :has reduce el espacio de la derecha solo cuando CampoAcceso muestra el botón para ver la contraseña. */
 .entradaConIcono:has(.verClave) {
   gap: 4px;
   padding-right: 3px;
@@ -263,6 +277,7 @@
   background: #edf4ec;
 }
 
+/* La casilla y el enlace se separan hacia los extremos. flex-wrap permite que cambien de fila si falta ancho. */
 .opciones {
   display: flex;
   align-items: center;
@@ -283,6 +298,7 @@
   accent-color: var(--color-verde-para-los-botones);
 }
 
+/* Ambos botones ocupan el ancho del formulario. El mínimo de altura deja espacio para icono y texto de carga. */
 .botonEntrar,
 .botonGoogle {
   width: 100%;
@@ -320,12 +336,13 @@
   gap: 8px;
 }
 
+/* El icono gira alrededor de su centro durante el envío; @keyframes define una vuelta completa. */
 .cargando svg {
   animation: girar 0.85s linear infinite;
   transform-origin: center;
 }
 
-/* Conserva el aviso de carga sin el giro si el usuario reduce el movimiento. */
+/* Si el usuario prefiere reducir el movimiento, el icono tarda 1.8 segundos en completar la vuelta. */
 @media (prefers-reduced-motion: reduce) {
   .cargando svg {
     animation-duration: 1.8s;
@@ -336,6 +353,7 @@
   to { transform: rotate(360deg); }
 }
 
+/* Oculta el aviso visualmente en un cuadro de 1 px, pero deja su texto disponible para lectores de pantalla. */
 .soloLectores {
   position: absolute;
   width: 1px;
@@ -345,6 +363,7 @@
   white-space: nowrap;
 }
 
+/* Marca el control enfocado al navegar con teclado. El input queda fuera porque su contenedor ya pinta ese borde. */
 .page :focus-visible:not(.entradaConIcono input),
 .contenido :focus-visible:not(.entradaConIcono input),
 .volver:focus-visible {
@@ -357,6 +376,7 @@
   margin: 0;
 }
 
+/* :not(:empty) aplica fondo y espacio solo cuando hay texto. Si el aviso está vacío, no ocupa un hueco. */
 .aviso:not(:empty),
 .error:not(:empty) {
   padding: 10px 12px;
@@ -389,6 +409,7 @@
   font-size: 0.875rem;
 }
 
+/* Los dos elementos creados por CSS crecen a los lados de la «o» y dibujan las líneas de 1 px. */
 .separador::before,
 .separador::after {
   content: "";
@@ -397,6 +418,7 @@
   background: #dedfda;
 }
 
+/* La versión con borde claro distingue el acceso con Google. :disabled deja el cursor normal cuando no puede pulsarse. */
 .botonGoogle {
   display: flex;
   align-items: center;
@@ -435,6 +457,7 @@
   display: none;
 }
 
+/* Con 960 px o menos, la presentación queda como cabecera sobre el formulario y se ocultan sus textos largos. */
 @media (width <= 960px) {
   .page {
     grid-template-columns: minmax(0, 1fr);
@@ -512,6 +535,7 @@
     scroll-margin-block: 20px;
   }
 
+  /* En móvil, el ojo, los enlaces y la casilla ganan un área de toque de al menos 44 px. */
   .verClave {
     flex-basis: 44px;
     min-height: 44px;
@@ -549,6 +573,7 @@
   }
 }
 
+/* Si el teléfono está horizontal y hay poca altura, cabecera y formulario usan menos espacio vertical. */
 @media (width <= 960px) and (max-height: 500px) and (orientation: landscape) {
   .presentacion {
     min-height: 48px;
@@ -565,6 +590,7 @@
   }
 }
 
+/* Si la pantalla es ancha pero baja, las columnas se conservan con menos relleno vertical. */
 @media (width > 960px) and (max-height: 740px) {
   .presentacion {
     padding-block: clamp(56px, 11svh, 82px) clamp(36px, 8svh, 60px);

@@ -6,6 +6,7 @@ type PageProps = {
 };
 
 export default async function Page({ params }: PageProps) {
+  // EstadoPedidoMesaPage recibe la mesa desde la URL. Todavía no se pasa un identificador de pedido.
   const { slug, code } = await params;
   return <EstadoPedidoMesaPage slug={slug} code={code} />;
 }

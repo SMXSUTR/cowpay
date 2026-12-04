@@ -1,3 +1,5 @@
+# pnpm permite que estos paquetes ejecuten su preparación al instalarse.
+# Prisma prepara sus herramientas de base de datos y esbuild su programa para compilar.
 allowBuilds:
   "@prisma/engines": true
   esbuild: true

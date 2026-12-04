@@ -12,9 +12,11 @@ const clientes = {
   superadmin: createAuthClient({ basePath: "/api/auth/superadmin" }),
 };
 
+// keyof toma las claves de clientes: "admin" y "superadmin".
 type Area = keyof typeof clientes;
 
 export function FormularioInicioSesion({ area, ejemploCorreo }: { area: Area; ejemploCorreo: string }) {
+  // Cambiar el estado vuelve a renderizar el campo con el tipo y el ícono adecuados.
   const [claveVisible, setClaveVisible] = useState(false);
   const [mensaje, setMensaje] = useState("");
   const [enviando, setEnviando] = useState(false);
@@ -22,6 +24,7 @@ export function FormularioInicioSesion({ area, ejemploCorreo }: { area: Area; ej
 
   async function iniciarSesion(evento: SubmitEvent<HTMLFormElement>) {
     evento.preventDefault();
+    // currentTarget es el <form> del evento. FormData busca correo y clave por name.
     const datos = new FormData(evento.currentTarget);
     const email = String(datos.get("correo") ?? "").trim();
     const password = String(datos.get("clave") ?? "");
@@ -29,6 +32,7 @@ export function FormularioInicioSesion({ area, ejemploCorreo }: { area: Area; ej
     setMensaje("");
     setEnviando(true);
     try {
+      // El mismo formulario elige su cliente de autenticación según la prop area.
       const { error } = await clientes[area].signIn.email({ email, password });
       if (error) {
         setMensaje(error.status === 401
@@ -37,6 +41,7 @@ export function FormularioInicioSesion({ area, ejemploCorreo }: { area: Area; ej
         return;
       }
 
+      // Si Better Auth inició la sesión, el navegador abre el panel de ese cargo.
       window.location.assign(`/${area}`);
     } catch {
       setMensaje("No pudimos conectar con el servidor. Intenta de nuevo.");

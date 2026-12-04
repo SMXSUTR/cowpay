@@ -10,6 +10,7 @@ export const authMesero = accesosPersonal.mesero.auth;
 export const requerirSesionMesero = cache(async () => {
   const session = await authMesero.api.getSession({ headers: await headers() });
 
+  // El objeto user incluye activo porque personal.ts lo declara como campo adicional.
   if (!session || !session.user.activo) {
     redirect("/mesero/login");
   }

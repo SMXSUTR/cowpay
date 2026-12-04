@@ -8,6 +8,7 @@ type MeseroMeseroMesasIdCuentaPageProps = {
 export function CuentaMesaPage({ id }: MeseroMeseroMesasIdCuentaPageProps) {
   return (
     <main className={styles.page}>
+      {/* id viene de /mesero/mesas/[id]/cuenta. Aquí aún no se cargan los consumos. */}
       <h1>Cuenta</h1>
       <p>Responsable: Samuel Correa</p>
       <p>Aquí mostraremos: cuenta, división y enlace a cobro</p>

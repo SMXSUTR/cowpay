@@ -3,6 +3,7 @@
   padding: 24px;
 }
 
+/* El título arranca en el borde interior para que el padding de la página marque el inicio del listado de cuentas. */
 .page h1 {
   margin-top: 0;
 }

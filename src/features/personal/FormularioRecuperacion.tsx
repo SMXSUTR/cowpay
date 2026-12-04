@@ -9,6 +9,7 @@ import styles from "../mesero/styles/RecuperarPage.module.css";
 export function FormularioRecuperacion({ cargo, enviada, error }: { cargo: CargoPersonal; enviada: boolean; error?: string }) {
   return (
     <main className={styles.page}>
+      {/* bind deja el cargo preparado para que la acción del servidor reciba luego el correo del formulario. */}
       <form className={styles.contenedor} action={enviarSolicitudPersonal.bind(null, cargo)}>
         <h1 className={styles.formularios}>Solicitar cambio de contraseña</h1>
         {/* La confirmación es la misma con y sin una cuenta activa para mantener privado ese dato. */}

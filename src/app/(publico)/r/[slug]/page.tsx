@@ -6,6 +6,7 @@ type PageProps = {
 };
 
 export default async function Page({ params }: PageProps) {
+  // Next.js resuelve [slug] desde la URL. RestaurantePage usa ese valor para mostrar qué ficha se abrió.
   const { slug } = await params;
   return <RestaurantePage slug={slug} />;
 }

@@ -8,6 +8,7 @@ import styles from "../styles/RecuperarPage.module.css";
 
 const auth = createAuthClient({ basePath: "/api/auth/admin" });
 
+// La solicitud y el cambio de contraseña comparten esta estructura. `children` contiene el formulario o el mensaje de resultado.
 function PantallaRecuperacion({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <main className={styles.pagina}>
@@ -43,6 +44,7 @@ export function RecuperarPage() {
     setEnviando(true);
 
     try {
+      // El destino indica a Better Auth qué pantalla debe abrir el usuario al seguir el enlace del correo.
       const respuesta = await auth.requestPasswordReset({
         email,
         redirectTo: new URL("/admin/restablecer", window.location.origin).href,
@@ -118,6 +120,7 @@ export function RestablecerPage({ token }: { token?: string }) {
     }
   }
 
+  // Tras guardar la clave se reemplaza el formulario por una confirmación dentro de la misma plantilla.
   if (actualizado) {
     return (
       <PantallaRecuperacion titulo="Contraseña actualizada">

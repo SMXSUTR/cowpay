@@ -23,6 +23,7 @@ export function DialogoPersonal({
     if (abierto && actual && !actual.open) actual.showModal();
   }, [abierto]);
 
+  // `disparador` ocupa el botón de apertura y `children` contiene el formulario o la confirmación.
   return (
     <>
       <button type="button" className={clase} aria-label={etiqueta} title={etiqueta}
@@ -43,6 +44,7 @@ export function DialogoPersonal({
   );
 }
 
+// El botón busca el diálogo que lo contiene para cerrarlo sin enviar el formulario.
 export function CancelarDialogoPersonal() {
   return (
     <button type="button" onClick={(evento) => evento.currentTarget.closest("dialog")?.close()}>

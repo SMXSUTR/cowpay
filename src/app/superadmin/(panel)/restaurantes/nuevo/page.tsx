@@ -6,5 +6,6 @@ export default async function Page({ searchParams }: {
   searchParams: Promise<{ error?: string }>;
 }) {
   const { error } = await searchParams;
+  // `NuevoRestaurantePage` pasa `crearRestaurante` a `FormularioRestaurante`, que lo invoca al enviar los datos del negocio.
   return <NuevoRestaurantePage crearRestaurante={crearRestaurante} faltanCampos={error === "campos"} />;
 }

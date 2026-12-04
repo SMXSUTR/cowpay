@@ -16,6 +16,7 @@ const claseEstado = {
 
 // El saludo usa la cuenta de la sesión. Los indicadores, alertas y actividad ilustran el futuro tablero.
 export function InicioSuperadminPage({ nombre }: { nombre: string }) {
+  // La fecha se formatea para Colombia al renderizar el tablero. Los valores del gráfico vienen del módulo de ejemplo.
   const fecha = formatoFecha.format(new Date());
 
   return (
@@ -65,6 +66,7 @@ export function InicioSuperadminPage({ nombre }: { nombre: string }) {
             role="img"
             aria-label="Gráfico de ejemplo de transacciones durante los últimos siete días"
           >
+            {/* Cada objeto de `dias` aporta el nombre del día y la altura de su barra mediante un estilo inline. */}
             {dias.map(({ dia, altura }) => (
               <div className={styles.chartColumn} key={dia}>
                 <div className={styles.barArea}>
@@ -110,6 +112,7 @@ export function InicioSuperadminPage({ nombre }: { nombre: string }) {
               </tr>
             </thead>
             <tbody>
+              {/* Cada actividad produce una fila y su estado se muestra con la clase definida en `claseEstado`. */}
               {actividad.map(({ restaurante, accion, categoria, fecha, estado }) => (
                 <tr key={`${restaurante}-${accion}`}>
                   <td className={styles.restaurantName}>{restaurante}</td>

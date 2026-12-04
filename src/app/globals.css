@@ -3,12 +3,14 @@
   box-sizing: border-box;
 }
 
+/* Quita el margen que agrega el navegador y define la fuente que heredan las páginas. */
 body {
   margin: 0;
   font-family: Arial, sans-serif;
 }
 
 /* Colores que reutilizan las pantallas públicas. */
+/* :root apunta a <html>. Las variables --color-* se reutilizan con var(...). */
 :root {
   --color-verde-para-los-botones: #2a7d2a;
   --color-de-fondo-para-el-footer-publico: #111114;

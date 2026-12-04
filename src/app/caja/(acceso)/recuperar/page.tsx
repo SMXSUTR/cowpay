@@ -8,5 +8,6 @@ export default async function Page({
   searchParams: Promise<{ enviada?: string; error?: string }>;
 }) {
   const { enviada, error } = await searchParams;
+  // RecuperarPage usa enviada para alternar entre el formulario y la confirmación.
   return <RecuperarPage enviada={enviada === "1"} error={error} />;
 }

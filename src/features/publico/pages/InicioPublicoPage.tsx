@@ -100,6 +100,7 @@ export function InicioPublicoPage() {
         </div>
       </section>
 
+      {/* NavPublico y FooterPublico enlazan a estos id. Abrir /#como-funciona desplaza la página hasta esta sección. */}
       <section id="como-funciona" className={styles.comoFunciona}>
         <span className={styles.etiqueta}>CÓMO FUNCIONA</span>
         <h2>Tres pasos y ya estás comiendo</h2>
@@ -108,6 +109,7 @@ export function InicioPublicoPage() {
           aplicación móvil y desde ahí haces todo.
         </p>
 
+        {/* La portada entrega número, título y texto a PasosParaUsarCowpay. El componente repite el mismo diseño con contenido distinto. */}
         <div className={stylesPasos.pasos}>
           <PasosParaUsarCowpay
             numero={1}
@@ -343,6 +345,7 @@ export function InicioPublicoPage() {
         </button>
       </section>
 
+      {/* Estas tarjetas están escritas aquí con imágenes del proyecto. La página independiente /restaurantes aún es provisional. */}
       <section id="restaurantes" className={styles.destacados}>
         <span className={styles.etiquetaDirectorio}>DIRECTORIO</span>
         <h2>Restaurantes destacados</h2>
@@ -484,6 +487,7 @@ export function InicioPublicoPage() {
         <a href="/preguntas-frecuentes">Ver todas las preguntas</a>
       </section>
 
+      {/* El botón de esta sección es un enlace a /registro, donde arranca el flujo de creación de cuenta. */}
       <section className={styles.listoesperar}>
         <div className={styles.esperarcuenta}>
           <h2>¿Listo para no volver a esperar la cuenta?</h2>

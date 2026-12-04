@@ -3,6 +3,7 @@ import { MessageSquareText } from "lucide-react";
 import styles from "../styles/InicioComensalPage.module.css";
 
 export function ResenasPage() {
+  // La vista usa la tarjeta compartida de la cuenta; la ruta ya verificó la sesión antes de montarla.
   return (
     <main className={styles.page}>
       <header className={styles.titulo}><h1>Mis reseñas</h1></header>

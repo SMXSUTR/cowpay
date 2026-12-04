@@ -31,6 +31,7 @@ export function EntrarPage() {
 
     // Lee los campos del formulario por su atributo name.
     const datos = new FormData(evento.currentTarget);
+    // Quita espacios del correo y conserva la contraseña exactamente como se escribió.
     const email = String(datos.get("correo") ?? "").trim();
     const password = String(datos.get("password") ?? "");
     const rememberMe = datos.get("mantenerSesion") === "on";
@@ -64,6 +65,7 @@ export function EntrarPage() {
     } catch {
       setMensaje("No pudimos conectar con el servidor. Intenta de nuevo.");
     } finally {
+      // finally se ejecuta al salir de esta operación, incluso cuando Better Auth devuelve un error.
       setEnviando(false);
     }
   }

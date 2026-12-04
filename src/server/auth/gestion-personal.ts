@@ -8,6 +8,7 @@ type Cuenta = {
   id: string; name: string; email: string; activo: boolean; restauranteId: string;
   telefono: string | null; image: string | null; emailVerified: boolean; createdAt: Date;
 };
+// Para ubicar una cuenta hacen falta el cargo, su ID y el restaurante de la sesión.
 type Identidad = Pick<Cuenta, "restauranteId"> & { cargo: CargoPersonal; id: string };
 type Filtro = Partial<Pick<Cuenta, "id" | "email" | "activo" | "restauranteId">>;
 type DatosEditables = Pick<Cuenta, "name" | "email"> & { image?: string | null };
@@ -51,6 +52,7 @@ function cuentasDelCargo(db: Prisma.TransactionClient, cargo: CargoPersonal): Cu
 
 export async function listarPersonal(restauranteId: string) {
   const cargos = ["MESERO", "COCINA", "CAJA"] as const;
+  // Consulta los tres modelos en paralelo, agrega el cargo y luego une las listas.
   const cuentas = await Promise.all(cargos.map(async (cargo) => {
     const filas = await cuentasDelCargo(prisma, cargo).findMany({
       where: { restauranteId }, select: camposLista,
@@ -84,6 +86,7 @@ export async function administrarCuentaPersonal({ cargo, id, restauranteId }: Id
     if (!cambio.count) return false;
     if (operacion === "activar") return true;
 
+    // Al desactivar se cierran sesiones. Eliminar quita además las credenciales.
     await cuentas.update({
       where, select: { email: true },
       data: {
@@ -109,6 +112,7 @@ export async function editarCuentaPersonal(
   datos: DatosEditables,
   clave?: string,
 ) {
+  // La contraseña se guarda como un hash, un valor que sirve para comprobarla al volver a entrar.
   const password = clave ? await hashPassword(clave) : undefined;
 
   return prisma.$transaction(async (tx) => {
@@ -121,6 +125,7 @@ export async function editarCuentaPersonal(
     const credencial = { accountId: id, providerId: "credential" };
     const cambiaCargo = cargo !== destino;
     const cambiaCorreo = anterior.email !== datos.email;
+    // Cambiar correo, cargo o clave obliga al usuario a volver a iniciar sesión.
     const revocar = cambiaCargo || cambiaCorreo || Boolean(password);
 
     // Cambiar de cargo mueve la cuenta y su credencial entre tablas en la misma transacción.
@@ -172,6 +177,7 @@ export async function solicitarClavePersonal(cargo: CargoPersonal, email: string
     const { id, restauranteId } = cuenta;
     if (!(await cuentas.updateMany({ where: { id, restauranteId, activo: true }, data: { updatedAt: new Date() } })).count) return;
 
+    // La clave compuesta cargo + cuentaId permite una solicitud pendiente por cuenta.
     await tx.solicitudClavePersonal.createMany({
       data: { cargo, cuentaId: id, restauranteId },
       skipDuplicates: true,
@@ -192,6 +198,7 @@ export async function prepararEnlacePersonal({ cargo, id, restauranteId }: Ident
   return prisma.$transaction(async (tx) => {
     const where = { id, restauranteId, activo: true };
     const cuentas = cuentasDelCargo(tx, cargo);
+    // Actualizar la fila primero evita que dos aprobaciones cambien la misma cuenta simultáneamente.
     const bloqueo = await cuentas.updateMany({ where, data: { updatedAt: ahora } });
     if (!bloqueo.count) return null;
     // Se genera un enlace solo cuando no hay otro pendiente de vencer.
@@ -235,6 +242,7 @@ async function guardarClavePersonal({ cargo, id, restauranteId }: Identidad, cla
         ...(tokenHash && { tokenHash, venceEn: { gt: updatedAt } }),
       },
     });
+    // Si el enlace caducó o ya se usó, lanzar el error deshace la transacción.
     if (tokenHash && !solicitud.count) throw enlaceInvalido;
 
     const credencial = { accountId: id, providerId: "credential" };
@@ -253,6 +261,7 @@ async function guardarClavePersonal({ cargo, id, restauranteId }: Identidad, cla
 export async function restablecerClavePersonal(token: string, clave: string) {
   if (!formatoToken.test(token)) return null;
   const tokenHash = hashToken(token);
+  // Busca por hash y verifica la hora de vencimiento antes de cambiar la clave.
   const solicitud = await prisma.solicitudClavePersonal.findUnique({ where: { tokenHash } });
   if (!solicitud?.venceEn || solicitud.venceEn <= new Date()) return null;
   const { cargo, cuentaId: id, restauranteId } = solicitud;

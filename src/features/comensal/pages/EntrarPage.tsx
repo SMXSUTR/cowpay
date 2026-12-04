@@ -1,6 +1,6 @@
 "use client";
 
-// Inicio de sesión real del comensal con Better Auth. Acepta correo o nombre de usuario y abre la cuenta cuando la API confirma el acceso.
+// "use client" permite manejar el envío del formulario y usar window en el navegador.
 import { LockKeyhole, UserRound } from "lucide-react";
 import Link from "next/link";
 import { authComensalClient } from "../auth-client";
@@ -10,37 +10,76 @@ import { FormularioAcceso } from "../components/FormularioAcceso";
 import { PresentacionAcceso } from "../components/PresentacionAcceso";
 import styles from "../styles/EntrarPage.module.css";
 
+// async hace que la función devuelva una Promise. Quien la llama puede usar
+// await para esperar el resultado sin bloquear el navegador.
 async function iniciarSesion(datos: FormData) {
-  const identificador = String(datos.get("identificador") ?? "").trim().toLowerCase();
+  // FormData usa los nombres de los campos. ?? "" da un texto vacío si falta el valor.
+  // Quitamos los espacios de los extremos y pasamos el identificador a minúsculas.
+  const identificador = String(datos.get("identificador") ?? "")
+    .trim()
+    .toLowerCase();
+  // Conservamos la contraseña tal como fue escrita, incluidos sus espacios.
   const password = String(datos.get("password") ?? "");
+  // Un checkbox sin marcar no entra en FormData. Si está marcado, la cookie
+  // puede persistir al cerrar el navegador dentro del límite de dos horas.
   const rememberMe = datos.has("recordarme");
+  // Si la petición tarda más de 25 segundos, el navegador deja de esperar.
   const opciones = { signal: AbortSignal.timeout(25_000) };
 
-  if (!identificador) return "Escribe tu correo electrónico o nombre de usuario.";
+  if (!identificador)
+    return "Escribe tu correo electrónico o nombre de usuario.";
 
-  // La arroba decide qué operación de Better Auth recibe las credenciales.
+  // ? : elige solo una opción. Con @, manda el correo. Sin @, manda el usuario.
+  // await espera la respuesta de la API. El servidor llega a PostgreSQL con
+  // Better Auth y Prisma. Esta pantalla se queda con error mediante { error }.
   const { error } = identificador.includes("@")
-    ? await authComensalClient.signIn.email({ email: identificador, password, rememberMe }, opciones)
-    : await authComensalClient.signIn.username({ username: identificador, password, rememberMe }, opciones);
+    ? await authComensalClient.signIn.email(
+        { email: identificador, password, rememberMe },
+        opciones,
+      )
+    : await authComensalClient.signIn.username(
+        { username: identificador, password, rememberMe },
+        opciones,
+      );
 
+  // null le indica a FormularioAcceso que llame a alCompletar. Un texto se muestra
+  // como aviso. HTTP 429 indica demasiados intentos y 5xx indica un fallo del servidor.
   if (!error) return null;
-  if (error.status === 429) return "Has hecho varios intentos. Espera un momento y vuelve a intentarlo.";
-  if (error.status >= 500) return "No pudimos iniciar sesión. Inténtalo de nuevo en un momento.";
+  if (error.status === 429)
+    return "Has hecho varios intentos. Espera un momento y vuelve a intentarlo.";
+  if (error.status >= 500)
+    return "No pudimos iniciar sesión. Inténtalo de nuevo en un momento.";
 
   return "El correo, el usuario o la contraseña son incorrectos.";
 }
 
-export function EntrarPage({ googleHabilitado, errorGoogle }: { googleHabilitado: boolean; errorGoogle?: string }) {
+// La página de /login entrega estas props. El booleano permite mostrar el acceso
+// de Google y el texto opcional deja mostrar el error al regresar de ese servicio.
+export function EntrarPage({
+  googleHabilitado,
+  errorGoogle,
+}: {
+  googleHabilitado: boolean;
+  errorGoogle?: string;
+}) {
   return (
     <main className={styles.page}>
       <PresentacionAcceso />
       <section className={styles.acceso} aria-labelledby="titulo-login">
         <div className={`${styles.contenido} ${styles.contenidoLogin}`}>
           <h1 id="titulo-login">
-            <span className={styles.soloEscritorio}>¡Bienvenido de vuelta!</span>
+            <span className={styles.soloEscritorio}>
+              ¡Bienvenido de vuelta!
+            </span>
             <span className={styles.soloMovil}>Iniciar sesión</span>
           </h1>
-          <p className={styles.soloEscritorio}>Entra para ver tus favoritos, tu historial y tus reseñas.</p>
+          <p className={styles.soloEscritorio}>
+            Entra para ver tus favoritos, tu historial y tus reseñas.
+          </p>
+          {/* Primero se ejecuta alEnviar. Si devuelve null, alCompletar abre
+              /comensal, donde el servidor comprueba la cookie de sesión. */}
+          {/* FormularioAcceso coloca los CampoAcceso en su <form> como children.
+              Al enviar, crea FormData con sus name y llama a iniciarSesion(datos). */}
           <FormularioAcceso
             boton="Entrar"
             textoEnviando="Iniciando sesión…"
@@ -78,18 +117,28 @@ export function EntrarPage({ googleHabilitado, errorGoogle }: { googleHabilitado
               <Link href="/recuperar">¿Olvidaste tu contraseña?</Link>
             </div>
           </FormularioAcceso>
-          <div className={styles.separador}><span>o</span></div>
-          <BotonGoogle habilitado={googleHabilitado} errorGoogle={errorGoogle} />
+          <div className={styles.separador}>
+            <span>o</span>
+          </div>
+          {/* Google usa su propio botón. El aviso legal se muestra con el mismo booleano. */}
+          <BotonGoogle
+            habilitado={googleHabilitado}
+            errorGoogle={errorGoogle}
+          />
           {googleHabilitado && (
             <p className={styles.avisoGoogle}>
-              Al crear una cuenta con Google, aceptas los <Link href="/legal/terminos">términos de servicio</Link> y la <Link href="/legal/privacidad">política de privacidad</Link>.
+              Al crear una cuenta con Google, aceptas los{" "}
+              <Link href="/legal/terminos">términos de servicio</Link> y la{" "}
+              <Link href="/legal/privacidad">política de privacidad</Link>.
             </p>
           )}
           <p className={styles.crearCuenta}>
             ¿No tienes cuenta? <Link href="/registro">Crear cuenta gratis</Link>
           </p>
           <footer className={styles.pieAcceso}>
-            <Link href="/" className={styles.volver}>Volver al inicio</Link>
+            <Link href="/" className={styles.volver}>
+              Volver al inicio
+            </Link>
           </footer>
         </div>
       </section>

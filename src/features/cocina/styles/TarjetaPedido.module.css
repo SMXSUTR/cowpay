@@ -29,6 +29,7 @@
 }
 
 /* Reloj del pedido */
+/* Los tres estados comparten el tamaño del reloj. TarjetaPedido elige el color según los minutos. */
 .tiempoNormal,
 .tiempoAlerta,
 .tiempoPasado {
@@ -67,6 +68,7 @@
   list-style: none;
 }
 
+/* La cantidad ocupa un espacio propio a la izquierda y las notas fluyen debajo del nombre. */
 .platos li {
   display: flex;
   align-items: flex-start;
@@ -119,6 +121,7 @@
 }
 
 /* Estilo común de los dos botones de la tarjeta */
+/* Avanzar y confirmar conservan el mismo tamaño. El borde distingue el último paso. */
 .boton,
 .botonSecundario {
   display: flex;

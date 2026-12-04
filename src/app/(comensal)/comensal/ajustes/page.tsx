@@ -7,10 +7,12 @@ import { proveedorGoogleComensal } from "../../../../server/auth/google-comensal
 export default async function Page({ searchParams }: { searchParams: Promise<{ error?: string | string[] }> }) {
   const { user } = await requerirSesionComensal();
   const { error } = await searchParams;
+  // listUserAccounts usa las cabeceras de la petición para consultar las credenciales de quien inició sesión.
   const googleVinculado = proveedorGoogleComensal
     ? (await authComensal.api.listUserAccounts({ headers: await headers() })).some(({ providerId }) => providerId === "google")
     : false;
 
+  // AjustesPage recibe datos listos para mostrar. El archivo de ruta resuelve la sesión y el estado de Google en el servidor.
   return (
     <AjustesPage
       nombre={user.name}

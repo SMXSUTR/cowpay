@@ -3,6 +3,7 @@ import { Heart } from "lucide-react";
 import styles from "../styles/InicioComensalPage.module.css";
 
 export function FavoritosPage() {
+  // La ruta se encarga de la sesión. La tarjeta comparte los estilos del área privada y el encabezado asociado al lector de pantalla.
   return (
     <main className={styles.page}>
       <header className={styles.titulo}><h1>Favoritos</h1></header>

@@ -18,6 +18,7 @@ import { accesosPersonal } from "../../../../server/auth/personal";
 
 // La redirección conserva la pestaña y puede reabrir el formulario que necesita correcciones.
 function urlPersonal(alta: string, vista: unknown, formulario?: "crear" | { editar: string }) {
+  // `URLSearchParams` codifica los valores de la pestaña, el resultado y el ID que puede reabrir el editor.
   const query = new URLSearchParams({ alta });
   if (esCargoPersonal(vista)) query.set("cargo", vista);
   if (formulario === "crear") query.set("crear", "1");
@@ -44,6 +45,7 @@ async function crearPersonal(datos: FormData) {
     redirect(urlPersonal("campos", vista, "crear"));
   }
 
+  // Aunque el navegador prepara la foto, el servidor vuelve a validar el archivo antes de entregarlo a Better Auth.
   const foto = await leerFotoPersonal(datos.get("foto"));
   if (foto === false) redirect(urlPersonal("foto-invalida", vista, "crear"));
   const { auth, buscarPorCorreo } = accesosPersonal[cargo];
@@ -92,6 +94,7 @@ export default async function Page({
     searchParams,
   ]);
 
+  // La vista recibe el equipo, las solicitudes y dos funciones de servidor para usar como `action` de sus formularios.
   return <PersonalPage crearPersonal={crearPersonal} gestionarPersonal={gestionarPersonal}
     cuentas={cuentas} solicitudes={solicitudes} resultado={alta}
     cargoActivo={esCargoPersonal(cargo) ? cargo : "COCINA"} abrirCreacion={crear === "1"}
@@ -105,6 +108,7 @@ async function gestionarPersonal(datos: FormData) {
   const { restauranteId } = user;
   const cargo = datos.get("cargo");
   const id = datos.get("id");
+  // `AccionCuenta` incluye el cargo, el ID y la operación como campos ocultos. Siguen siendo datos del formulario y se validan aquí.
   const operacion = datos.get("operacion");
   const vista = datos.get("vista");
 
@@ -134,6 +138,7 @@ async function gestionarPersonal(datos: FormData) {
           break;
         }
         const enlace = new URL("/personal/restablecer", base);
+        // El servicio de gestión prepara el enlace y registra el token antes del envío. El mensaje solo incluye el valor utilizable.
         const envio = await prepararEnlacePersonal(cuenta);
         if (!envio) {
           resultado = "no-disponible";
@@ -177,6 +182,7 @@ async function gestionarPersonal(datos: FormData) {
           break;
         }
         formulario = undefined;
+        // Si el cargo cambia, la redirección abre la pestaña del cargo nuevo, donde queda la cuenta editada.
         vistaFinal = destino;
         resultado = cambio.claveCambiada
           ? (await notificarCambioDeClavePersonal(cambio.email) ? "clave-cambiada" : "clave-sin-correo")
@@ -192,6 +198,7 @@ async function gestionarPersonal(datos: FormData) {
     }
   }
 
+  // `revalidatePath` también actualiza el contador de solicitudes en el inicio de administración.
   revalidatePath("/admin");
   redirect(urlPersonal(resultado, vistaFinal, formulario));
 }

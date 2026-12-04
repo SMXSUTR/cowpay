@@ -6,6 +6,7 @@ type PageProps = {
 };
 
 export default async function Page({ params }: PageProps) {
+  // MenuMesaPage recibe el contexto para ubicar el menú, aunque la vista actual solo imprime slug y código.
   const { slug, code } = await params;
   return <MenuMesaPage slug={slug} code={code} />;
 }

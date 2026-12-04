@@ -12,6 +12,7 @@ export const authCaja = accesosPersonal.caja.auth;
 export const requerirSesionCaja = cache(async () => {
   const session = await authCaja.api.getSession({ headers: await headers() });
 
+  // El objeto user incluye activo porque personal.ts lo declara como campo adicional.
   if (!session || !session.user.activo) {
     redirect("/caja/login");
   }
@@ -20,6 +21,7 @@ export const requerirSesionCaja = cache(async () => {
 });
 
 // Consulta el nombre del restaurante al que pertenece la cuenta de caja.
+// La página puede mostrar el nombre sin pedir al navegador que envíe un ID de restaurante.
 export const consultarRestauranteCaja = cache(async (restauranteId: string) =>
   prisma.restaurante.findUnique({
     where: { id: restauranteId },

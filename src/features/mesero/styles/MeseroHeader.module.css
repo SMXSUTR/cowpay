@@ -16,6 +16,7 @@
   background: var(--color-negro);
 }
 
+/* Limita el ancho del logo y conserva su proporción al ajustar la barra lateral. */
 .logo {
   display: block;
   width: 100%;
@@ -39,6 +40,7 @@
     max-width: 120px;
   }
 }
+/* Ajusta el ancho del logo y el espacio en el encabezado para tabletas. */
 @media (min-width: 768px) and (max-width: 1100px) {
   .header {
     gap: 10px;

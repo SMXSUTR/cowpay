@@ -27,6 +27,7 @@ export function MeseroNav() {
 
   return (
     <nav aria-label="Navegación del mesero" className={styles.nav}>
+      {/* aria-expanded informa al lector de pantalla si el menú está abierto. */}
       <button
         type="button"
         className={styles.botonMenu}
@@ -54,6 +55,7 @@ export function MeseroNav() {
           </button>
         </div>
 
+        {/* Al escoger una ruta, cerrarMenu vuelve a mostrar el contenido en móvil. */}
         {links.map(([id, href, texto]) => (
           <Link
             key={id}

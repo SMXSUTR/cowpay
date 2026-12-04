@@ -21,6 +21,7 @@ export function EntrarPage() {
           <h1 className={styles.titulo}>Iniciar sesión</h1>
           <p className={styles.subtitulo}>Accede a la administración de CowPay.</p>
 
+          {/* `area="superadmin"` selecciona la API y el enlace de recuperación de este perfil dentro del formulario compartido. */}
           <FormularioInicioSesion area="superadmin" ejemploCorreo="superadmin@cowpay.com" />
         </div>
       </section>

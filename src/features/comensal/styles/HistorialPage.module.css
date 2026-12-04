@@ -1,8 +1,10 @@
 /* Estilos base reservados para el historial. El estado vacío actual usa InicioComensalPage.module.css. */
+/* Si se utiliza este módulo en HistorialPage, su clase page dejaría 24 px entre el contenido y el borde. Ahora esa vista usa el módulo compartido. */
 .page {
   padding: 24px;
 }
 
+/* Selecciona el h1 dentro de page. Al quitar su margen superior, la separación inicial queda a cargo del relleno de la página. */
 .page h1 {
   margin-top: 0;
 }

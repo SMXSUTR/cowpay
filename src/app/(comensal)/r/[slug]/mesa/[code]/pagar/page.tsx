@@ -6,6 +6,7 @@ type PageProps = {
 };
 
 export default async function Page({ params }: PageProps) {
+  // PagarMesaPage conserva el contexto de mesa. Los parámetros no incluyen importe ni medio de pago.
   const { slug, code } = await params;
   return <PagarMesaPage slug={slug} code={code} />;
 }

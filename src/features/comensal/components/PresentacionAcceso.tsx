@@ -4,6 +4,7 @@ import Image from "next/image";
 import styles from "../styles/EntrarPage.module.css";
 
 export function PresentacionAcceso() {
+  // El aside es contenido complementario al formulario. Las pantallas de acceso importan este mismo bloque con el logo y el resumen del producto.
   return (
     <aside className={styles.presentacion}>
       <Image

@@ -3,11 +3,13 @@
 
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
+// prisma generate crea el código que TypeScript usa para pedir datos a PostgreSQL.
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
 }
 
+// Este esquema describe las tablas de PostgreSQL. prisma7.config.ts decide a qué base conectarse.
 datasource db {
   provider = "postgresql"
 }
@@ -34,6 +36,8 @@ model SolicitudClavePersonal {
   tokenHash     String? @unique
   venceEn       DateTime?
 
+  // Se admite una sola solicitud por cuenta y cargo. El índice siguiente ayuda
+  // a listar las solicitudes del restaurante por fecha.
   @@id([cargo, cuentaId])
   @@index([restauranteId, solicitadaEn])
 }
@@ -45,6 +49,7 @@ model Restaurante {
   nit String
   logoUrl String? // Estas listas se consultan usando el restauranteId de cada cuenta.
   estado EstadoRestaurante @default(ACTIVO)
+  // Los [] muestran qué listas se pueden consultar desde este restaurante.
   admins Admin[]
   meseros Mesero[]
   cocinas Cocina[]
@@ -76,6 +81,7 @@ model Admin {
   createdAt DateTime
   updatedAt DateTime
   activo Boolean @default(true)
+  // Si una sesión empezó antes de esta fecha de corte, Admin debe volver a entrar.
   sesionesRevocadasEn DateTime?
   restauranteId String
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
@@ -137,6 +143,7 @@ model Cajero {
 }
 
 // El comensal se registra por su cuenta y puede entrar con el usuario o el correo.
+// String? permite que el usuario falte, por ejemplo al crear la cuenta con Google.
 model Comensal {
   id String @id
   name String
@@ -360,6 +367,7 @@ model VerificacionCajero {
   @@index([identifier])
 }
 
+// Se guarda la credencial de correo o de Google. El dato userId la liga al comensal.
 model CredencialComensal {
   id                    String   @id
   accountId             String   @unique
@@ -377,6 +385,7 @@ model CredencialComensal {
   updatedAt             DateTime
 }
 
+// Better Auth busca aquí la sesión que identifica la cookie del navegador.
 model SessionComensal {
   id        String   @id
   token     String   @unique
@@ -389,6 +398,7 @@ model SessionComensal {
   user      Comensal @relation(fields: [userId], references: [id])
 }
 
+// Guarda datos temporales para que Better Auth pueda comprobar solicitudes como recuperar la clave.
 model VerificacionComensal {
   id         String   @id
   identifier String

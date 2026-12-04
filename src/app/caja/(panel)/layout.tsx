@@ -21,6 +21,7 @@ export default async function Layout({ children }: LayoutProps) {
         nombreCajero={user.name}
         nombreRestaurante={restaurante?.nombre ?? "Restaurante"}
       />
+      {/* children es la página activa del panel, debajo de CajaHeader. */}
       {children}
     </div>
   );

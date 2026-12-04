@@ -16,6 +16,7 @@ export async function enviarCorreoDeClave(email: string, subject: string, text: 
 
 async function enviarPorGmail(usuario: string, clave: string, email: string, subject: string, text: string) {
   try {
+    // Gmail recibe el mensaje por una conexión cifrada. Si no responde, hay un tiempo límite.
     const transporte = nodemailer.createTransport({
       host: "smtp.gmail.com",
       port: 465,
@@ -48,6 +49,7 @@ async function enviarPorResend(email: string, subject: string, text: string) {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) return "correo-config";
 
+  // Si usamos Resend, fetch manda el correo a ese servicio con una petición web.
   try {
     const respuesta = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -61,6 +63,7 @@ async function enviarPorResend(email: string, subject: string, text: string) {
       }),
       signal: AbortSignal.timeout(15_000),
     });
+    // HTTP 429 indica límite de envío. Los 5xx indican una falla del proveedor.
     if (respuesta.ok) return "enviado";
     if (respuesta.status === 429) return "correo-limite";
     if (respuesta.status >= 500) return "correo-conexion";
@@ -94,6 +97,7 @@ async function enviarPorResend(email: string, subject: string, text: string) {
 }
 
 export async function notificarCambioDeClavePersonal(email: string) {
+  // Este aviso confirma el cambio de clave después de cerrar sesiones.
   const resultado = await enviarCorreoDeClave(
     email,
     "Se cambió tu contraseña de CowPay",
@@ -109,6 +113,7 @@ export async function enviarCorreoRestablecimiento({
   user: { email?: string };
   url: string;
 }) {
+  // Better Auth entrega al usuario y la URL que incluye el token temporal.
   const email = user.email;
   if (!email) return;
 

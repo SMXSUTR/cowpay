@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 export const metadata = { robots: { index: false, follow: false } };
 
 export default function Page() {
+  // El entorno lo indica Next.js. Ocultar esta página fuera de desarrollo evita exponer el índice de pruebas.
   if (process.env.NODE_ENV !== "development") notFound();
 
   return (
@@ -14,6 +15,7 @@ export default function Page() {
         Aquí revisamos las rutas. Todas las pantallas pendientes están
         identificadas
       </p>
+      {/* Los enlaces seleccionan rutas concretas, incluidos ejemplos de slug, código e ID en las rutas dinámicas. */}
       <section>
         <h2>Sitio público</h2>
         <p>Responsable: Jhean Useche</p>

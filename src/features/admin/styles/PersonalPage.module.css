@@ -37,6 +37,7 @@
   text-decoration: none;
 }
 .pestanas a:hover { color: var(--morado-oscuro); }
+/* El selector de atributo encuentra el enlace de la pestaña activa que React marca con `aria-current="page"`. */
 .pestanas a[aria-current="page"] {
   color: var(--morado-oscuro);
   border-bottom-color: var(--morado);
@@ -72,6 +73,7 @@
   text-align: start;
   vertical-align: middle;
 }
+/* El signo `+` selecciona una celda que sigue a otra. El borde separa las columnas interiores sin enmarcar la primera. */
 .tabla :is(th, td) + :is(th, td) { border-inline-start: 1px solid #f0f3f7; }
 .tabla thead th {
   border-bottom: 1px solid var(--borde);
@@ -123,6 +125,7 @@
   cursor: pointer;
 }
 .page button:hover { background: #f1f3f8; }
+/* `:is` agrupa varios controles. El contorno aparece cuando el navegador indica que necesitan un foco visible. */
 .page :is(a, button, input, select):focus-visible { outline: 2px solid var(--morado); outline-offset: 2px; }
 .page button:disabled { opacity: .65; cursor: wait; }
 .page .principal { color: #fff; background: var(--morado); border-color: var(--morado); }
@@ -148,6 +151,7 @@
 .aviso { color: #12603c; background: #e5f6ed; }
 .alerta { color: #8f2525; background: #fff0ee; }
 
+/* `min()` limita el ancho a 38 rem o al espacio disponible. El tope de altura deja sitio alrededor del formulario. */
 .dialogo {
   box-sizing: border-box;
   width: min(38rem, calc(100% - 32px));
@@ -169,6 +173,7 @@
 .formulario { display: grid; gap: 12px; }
 .pieDialogo { grid-column: 1 / -1; }
 .formulario label { display: grid; align-content: start; gap: 5px; font-size: .86rem; font-weight: 600; }
+/* Esta regla da el mismo tamaño a entradas visibles y listas desplegables. Los campos ocultos se excluyen con `:not`. */
 .formulario :is(input:not([type="hidden"]), select) {
   box-sizing: border-box;
   width: 100%;
@@ -184,6 +189,7 @@
 }
 .formulario input::placeholder { color: #59667a; }
 .campoClave, .campoFoto { display: grid; align-content: start; gap: 5px; min-width: 0; }
+/* El contenedor sirve como referencia para colocar el botón del ojo encima de la entrada de contraseña. */
 .entradaClave { position: relative; }
 .formulario .entradaClave input { padding-inline-end: 42px; }
 .page .entradaClave button {
@@ -235,6 +241,7 @@
   .page .iconoAccion { width: 35px; min-height: 38px; }
 }
 
+/* Los campos de contraseña se apilan y el diálogo usa la altura visible para que sus acciones queden al alcance. */
 @media (max-width: 480px) {
   .camposClave { grid-template-columns: minmax(0, 1fr); }
   .dialogo { max-height: calc(100dvh - 28px); padding: 17px; scrollbar-width: thin; }

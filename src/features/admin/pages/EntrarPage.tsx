@@ -21,6 +21,7 @@ export function EntrarPage() {
           <h1 className={styles.titulo}>Iniciar sesión</h1>
           <p className={styles.subtitulo}>Accede al panel de tu restaurante.</p>
 
+          {/* `area` selecciona el cliente de autenticación y los enlaces de Admin. `ejemploCorreo` es solo el texto de ejemplo. */}
           <FormularioInicioSesion area="admin" ejemploCorreo="admin@ejemplo.com" />
         </div>
       </section>

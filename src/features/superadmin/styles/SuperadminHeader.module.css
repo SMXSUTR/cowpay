@@ -18,11 +18,13 @@
   margin: 0 2px 24px;
 }
 
+/* El logo ocupa 120 px de ancho y conserva su proporción mediante `height: auto`. */
 .brand img {
   width: 120px;
   height: auto;
 }
 
+/* En móvil, la barra deja de quedar fija al desplazarse y su borde inferior la separa del contenido. */
 @media (max-width: 760px) {
   .sidebar {
     position: static;

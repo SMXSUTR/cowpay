@@ -19,6 +19,7 @@ const enlaces = [
 
 export function NavPublico() {
   const ruta = usePathname();
+  // useRef guarda el encabezado real de HTML para que el navegador pueda medirlo después de dibujarlo.
   const encabezado = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -35,9 +36,11 @@ export function NavPublico() {
     };
 
     medirAltura();
+    // ResizeObserver vuelve a medir cuando el encabezado cambia de tamaño y publica el alto para que lo use el CSS de portada.
     const observador = new ResizeObserver(medirAltura);
     observador.observe(elemento);
 
+    // Al retirar el encabezado, se deja de observar su tamaño y se borra la medida anterior.
     return () => {
       observador.disconnect();
       layout.style.removeProperty("--alto-encabezado-real");
@@ -59,6 +62,7 @@ export function NavPublico() {
 
         <div className={styles.menu}>
           <nav className={styles.nav} aria-label="Navegación pública">
+            {/* La lista de arriba se convierte en enlaces. /# apunta a una sección de la portada y usePathname aporta la página activa. */}
             {enlaces.map(({ href, texto }) => (
               <a
                 key={href}

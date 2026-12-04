@@ -3,6 +3,7 @@
   padding: 24px;
 }
 
+/* `.page h1` significa que el ajuste se aplica al título dentro de la vista. El contenedor ya aporta el espacio superior. */
 .page h1 {
   margin-top: 0;
 }

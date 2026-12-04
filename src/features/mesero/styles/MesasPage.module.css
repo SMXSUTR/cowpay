@@ -2,6 +2,7 @@
   padding: 24px;
 }
 
+/* Elimina el margen superior para alinear el título con el comienzo de la página. */
 .title {
   margin: 0 0 16px;
   font-size: 32px;

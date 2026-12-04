@@ -29,6 +29,7 @@
   color: #9a3412;
 }
 
+/* `SuperadminNav` añade esta clase al enlace de la página actual. Sus colores lo destacan entre las opciones. */
 .active {
   background: #fed7aa;
   color: #9a3412;
@@ -39,6 +40,7 @@
   background: #fdba74;
 }
 
+/* La flexibilidad del menú deja el pie con el avatar, la cuenta y la salida debajo de la lista. */
 .footer {
   display: flex;
   flex-direction: column;
@@ -75,6 +77,7 @@
   gap: 2px;
 }
 
+/* Los nombres y correos largos se cortan con puntos suspensivos para que el panel lateral conserve el ancho. */
 .userText strong,
 .userText small {
   overflow: hidden;

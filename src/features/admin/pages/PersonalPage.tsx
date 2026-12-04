@@ -17,6 +17,7 @@ type Cuenta = {
 type Solicitud = { cargo: CargoPersonal; cuentaId: string; solicitadaEn: Date; venceEn: Date | null };
 type Accion = (datos: FormData) => Promise<void>;
 
+// Los códigos de la URL se convierten en mensajes conocidos. Así la vista presenta el resultado de la acción.
 const mensajes = {
   creado: "Cuenta de personal creada.",
   campos: "Revisa los campos del formulario.",
@@ -74,6 +75,7 @@ function AccionCuenta({
 }
 
 function IdentidadCuenta({ cuenta }: { cuenta: Cuenta }) {
+  // Si la cuenta no tiene una foto en uno de los formatos admitidos, el avatar muestra las iniciales.
   const iniciales = cuenta.name.trim().split(/\s+/).slice(0, 2).map((parte) => parte[0]).join("").toUpperCase();
   const foto = cuenta.image && /^data:image\/(png|jpeg|webp);base64,/.test(cuenta.image) ? cuenta.image : null;
   return (
@@ -117,6 +119,7 @@ function CamposPersona({ cargo, cuenta }: { cargo: CargoPersonal; cuenta?: Cuent
 function AccionesDeCuenta({
   cuenta, accion, vista, abierto, mensaje,
 }: { cuenta: Cuenta; accion: Accion; vista: CargoPersonal; abierto: boolean; mensaje?: string | null }) {
+  // Cada acción reutiliza `AccionCuenta`, mientras el diálogo de eliminación añade una confirmación antes de enviarla.
   const accionEstado = cuenta.activo ? "Desactivar" : "Reactivar";
   const IconoEstado = cuenta.activo ? UserRoundX : UserRoundCheck;
   return (
@@ -183,6 +186,7 @@ export function PersonalPage({
     return cuenta?.activo ? [{ solicitud, cuenta }] : [];
   });
   const ahora = Date.now();
+  // La pestaña filtra la nómina. El ID de edición permite volver a abrir el diálogo de esa fila.
   const equipo = cuentas.filter(({ cargo }) => cargo === cargoActivo);
   const hayEditor = equipo.some(({ id }) => id === editarId);
 
@@ -269,6 +273,7 @@ export function PersonalPage({
             {!solicitudesVisibles.length && <p className={styles.secundario}>No hay solicitudes de recuperación.</p>}
             <ul className={styles.lista}>
               {solicitudesVisibles.map(({ solicitud, cuenta }) => {
+                // Si la fecha de vencimiento todavía está en el futuro, se ofrece revocar el enlace. En otro caso, se puede aprobar el envío.
                 const vigente = solicitud.venceEn && solicitud.venceEn.getTime() > ahora ? solicitud.venceEn : null;
                 return (
                   <li className={styles.fila} key={`${cuenta.cargo}:${cuenta.id}`}>

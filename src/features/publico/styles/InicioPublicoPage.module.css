@@ -1,10 +1,12 @@
 /* Estilos de la portada pública. La primera sección ajusta su altura al encabezado y las demás cambian de distribución según el ancho. */
 
 
+/* Aplica a las secciones hijas que llevan un id. Al abrir un enlace con #, queda un margen de 24 px encima de la sección. */
 .inicio > section[id] {
   scroll-margin-top: 24px;
 }
 
+/* La primera sección reparte más ancho a las fotos que al texto. Su altura mínima resta la medida que publica NavPublico. */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -23,6 +25,7 @@
   padding-block: 16px;
 }
 
+/* clamp permite que el título crezca con el ancho, entre 32 y 72 px, sin fijar un tamaño para cada pantalla. */
 .textoHero h1 {
   font-size: clamp(32px, 4vw, 72px);
   line-height: 1.05;
@@ -42,6 +45,7 @@
   font-size: 18px;
 }
 
+/* Los dos botones se colocan en fila con flex. flex-wrap permite que el segundo baje cuando no caben juntos. */
 .botones {
   display: flex;
   flex-wrap: wrap;
@@ -81,6 +85,7 @@
   background-color: #f4f5f7;
 }
 
+/* Tres columnas iguales alinean cifras y etiquetas; cada una usa minmax para poder encogerse con su texto. */
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -109,6 +114,7 @@
   color: var(--color-de-nav-publico);
 }
 
+/* Cuatro imágenes se reparten en dos filas y dos columnas. El alto mínimo hace sitio a las fotos aunque todavía no hayan cargado. */
 .galeriaHero {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -123,6 +129,7 @@
   border-radius: clamp(12px, 1.5vw, 24px);
 }
 
+/* position absolute e inset: 0 hacen que la foto llene su recuadro; object-fit: cover recorta el sobrante. */
 .imagen {
   position: absolute;
   inset: 0;
@@ -135,6 +142,7 @@
    CÓMO FUNCIONA
    ========================================================= */
 
+/* La portada da fondo y separación a la sección. La cuadrícula de los tres pasos está en PasosParaUsarCowpay.module.css. */
 .comoFunciona {
   background: var(--color-de-fondo-para-contenido-publico);
   padding: clamp(40px, 6vw, 64px) clamp(16px, 4vw, 32px);
@@ -186,6 +194,7 @@
   margin-bottom: 40px;
 }
 
+/* Grid acomoda las tarjetas de beneficios en tres columnas iguales; cambia a dos y luego a una al reducir el ancho. */
 .comensales {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -222,6 +231,7 @@
    PARA RESTAURANTES
    ========================================================= */
 
+/* El texto para restaurantes usa una columna y las fotos otra. Debajo de 960 px, el contenido se apila. */
 .pararestaurantes {
   display: grid;
   grid-template-columns: minmax(0, 460px) minmax(0, 420px);
@@ -308,6 +318,7 @@
 
 /* ----- Lado derecho (imágenes): columna 2 ----- */
 
+/* Las fotos pequeñas ocupan una columna cada una. La primera se extiende a las dos columnas. */
 .paraimagen {
   grid-column: 2;
   grid-row: 1 / 4;
@@ -345,6 +356,7 @@
   line-height: 1.15;
 }
 
+/* Las tres tarjetas de planes tienen el mismo ancho; planPro aplica colores propios para distinguir la del centro. */
 .grillaPlanes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -405,6 +417,7 @@
   padding-block: 8px;
 }
 
+/* El signo + da un borde superior solo a la segunda fila y las siguientes, para separar capacidades sin una línea inicial. */
 .capacidadPlan div + div {
   border-top: 1px solid #d4e1d3;
 }
@@ -448,6 +461,7 @@
   color: #27352d;
 }
 
+/* La clase centra el bloque de detalles. La vista alterna el atributo hidden al pulsar «Ver más». */
 .masplanes {
   max-width: 640px;
   margin: 0 auto;
@@ -533,6 +547,7 @@
 
 /* ----- Las 4 tarjetas ----- */
 
+/* La sección de restaurantes usa cuatro columnas iguales en pantallas anchas y reduce el número en pantallas más estrechas. */
 .grillaDestacados {
   grid-column: 1 / -1;
   display: grid;
@@ -601,6 +616,7 @@
 }
 
 
+/* Las tarjetas se distribuyen con grid; los testimonios bajan a dos columnas y luego se apilan. */
 .grillaTestimonios {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -764,6 +780,7 @@
   box-shadow: 0 1px 3px rgb(17 17 20 / 5%);
 }
 
+/* summary es el control que abre cada pregunta. La flecha se rota con [open], que señala una pregunta abierta. */
 .pregunta summary {
   display: flex;
   align-items: center;
@@ -828,6 +845,7 @@
 }
 
 
+/* La última sección agrupa los enlaces de registro y restaurantes. Por debajo de 600 px quedan uno debajo del otro. */
 .listoesperar {
   padding: clamp(40px, 6vw, 60px) clamp(16px, 4vw, 20px);
   background: #1f6423;
@@ -883,6 +901,7 @@
   background: #d15e05;
 }
 
+/* La sección de restaurantes pasa a una columna; beneficios, destacados y testimonios pasan a dos. */
 @media (max-width: 960px) {
   .pararestaurantes {
     grid-template-columns: minmax(0, 1fr);
@@ -908,6 +927,7 @@
   }
 }
 
+/* En ese tramo intermedio, texto y fotos de portada comparten el mismo ancho. */
 @media (min-width: 821px) and (max-width: 960px) {
   .hero {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -915,6 +935,7 @@
   }
 }
 
+/* La portada apila texto y galería, y las tarjetas de planes pasan a una columna. */
 @media (max-width: 820px) {
   .grillaPlanes {
     grid-template-columns: minmax(0, 1fr);
@@ -937,6 +958,7 @@
   }
 }
 
+/* Con suficiente ancho y poca altura, se reducen texto, botones y galería para acercar todo el contenido. */
 @media (min-width: 821px) and (max-height: 720px) {
   .hero {
     padding-block: clamp(16px, 3svh, 24px);
@@ -980,6 +1002,7 @@
   }
 }
 
+/* Se apilan beneficios, restaurantes, testimonios y los dos enlaces del cierre. */
 @media (max-width: 600px) {
   .comensales,
   .destacados,
@@ -1016,6 +1039,7 @@
   }
 }
 
+/* En el ancho más estrecho, los botones principales ocupan una fila cada uno y las etiquetas de cifras pueden partir palabras. */
 @media (max-width: 440px) {
   .botones {
     display: grid;

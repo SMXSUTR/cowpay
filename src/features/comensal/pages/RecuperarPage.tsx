@@ -24,6 +24,7 @@ async function solicitarEnlace(datos: FormData) {
 }
 
 export function RecuperarPage() {
+  // El formulario se reemplaza por un aviso genérico cuando la API acepta la petición, sin confirmar que el correo tenga cuenta.
   const [solicitudRecibida, setSolicitudRecibida] = useState(false);
 
   return (

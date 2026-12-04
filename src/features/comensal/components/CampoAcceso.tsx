@@ -14,6 +14,7 @@ type CampoAccesoProps = ComponentPropsWithoutRef<"input"> & {
 };
 
 export function CampoAcceso({ etiqueta, icono, puedeMostrarClave, type, ...input }: CampoAccesoProps) {
+  // Solo se guarda si la contraseña se ve. El valor del input queda en el formulario para que FormData pueda leerlo.
   const [claveVisible, setClaveVisible] = useState(false);
   const error = useErrorCampo(input.id);
   // Conserva la ayuda original del campo y añade el identificador del error cuando aparece.
@@ -24,6 +25,7 @@ export function CampoAcceso({ etiqueta, icono, puedeMostrarClave, type, ...input
       <label htmlFor={input.id}>{etiqueta}</label>
       <div className={styles.entradaConIcono}>
         {icono}
+        {/* La pantalla entrega datos como el nombre del campo y sus límites. {...input} los copia al input de HTML. */}
         <input
           {...input}
           type={claveVisible ? "text" : type}
@@ -43,6 +45,7 @@ export function CampoAcceso({ etiqueta, icono, puedeMostrarClave, type, ...input
           </button>
         )}
       </div>
+      {/* FormularioAcceso identifica qué campo falló por su id. AvisoCampo pone el mensaje debajo del campo al que corresponde. */}
       {error && <AvisoCampo campo={input.id} mensaje={error} />}
     </div>
   );

@@ -26,6 +26,7 @@ export const alertas = [
   { color: "alertBlue", mensaje: "Mantenimiento preventivo programado para las 02:00 AM.", tiempo: "3h" },
 ];
 
+// Las alturas son porcentajes fijos que el gráfico usa como estilos para las barras.
 export const dias = [
   { dia: "Lun", altura: "42%" },
   { dia: "Mar", altura: "58%" },
@@ -36,6 +37,7 @@ export const dias = [
   { dia: "Dom", altura: "74%" },
 ];
 
+// Las fechas y los estados son de ejemplo. La página convierte cada estado en una clase CSS de la tabla.
 export const actividad = [
   {
     restaurante: "La Birra Bar",

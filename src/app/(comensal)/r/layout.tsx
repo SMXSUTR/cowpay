@@ -5,6 +5,7 @@ import { ComensalHeader } from "../../../features/comensal/components/ComensalHe
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <>
+      {/* ComensalHeader añade la navegación de prueba. children corresponde a la pantalla de mesa abierta. */}
       <ComensalHeader />
       {children}
     </>

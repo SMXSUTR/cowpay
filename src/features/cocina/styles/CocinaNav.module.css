@@ -22,12 +22,14 @@
 }
 
 /* Enlace de la página actual */
+/* Ambos tipos de enlace ocupan el mismo lugar. Cambian el peso y el color al seleccionar una sección. */
 .activo {
   color: #c2410c;
   font-weight: 700;
 }
 
 /* Pantallas pequeñas (celular) */
+/* El menú pasa al final de la barra y permite desplazarse hacia los enlaces que no caben. */
 @media (max-width: 768px) {
   .nav {
     order: 3;

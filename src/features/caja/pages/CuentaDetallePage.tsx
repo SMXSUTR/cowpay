@@ -9,6 +9,7 @@ type CajaCajaCuentasIdPageProps = {
 export function CuentaDetallePage({ id }: CajaCajaCuentasIdPageProps) {
   return (
     <main className={styles.page}>
+      {/* El id llega de [id] en /caja/cuentas/[id]. Aún no se consulta la cuenta. */}
       <h1>Detalle</h1>
       <p>Responsable: Santiago Evanz</p>
       <p>Aquí mostraremos: detalle, división y registro de cobro simulado</p>

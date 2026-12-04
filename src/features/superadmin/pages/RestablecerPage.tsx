@@ -11,6 +11,7 @@ import styles from "../styles/RestablecerPage.module.css";
 const auth = createAuthClient({ basePath: "/api/auth/superadmin" });
 
 export function RestablecerPage({ token }: { token?: string }) {
+  // El estado local conserva los avisos y evita otro envío mientras `resetPassword` está pendiente.
   const [mensaje, setMensaje] = useState("");
   const [guardando, setGuardando] = useState(false);
 
@@ -51,6 +52,7 @@ export function RestablecerPage({ token }: { token?: string }) {
           height={33}
           className={styles.logo}
         />
+        {/* La presencia del token habilita el formulario. El servidor todavía debe comprobar su validez al recibirlo. */}
         {token ? (
           <>
             <h1 className={styles.titulo} id="titulo-restablecer">

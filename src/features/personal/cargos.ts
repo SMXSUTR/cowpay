@@ -5,6 +5,7 @@ export const cargosPersonal = {
   CAJA: { nombre: "Cajero", ruta: "/caja" },
 } as const;
 
+// El tipo se deriva del catálogo para mantener los valores válidos en un solo sitio.
 export type CargoPersonal = keyof typeof cargosPersonal;
 
 // Acepta únicamente claves propias del catálogo al validar un cargo recibido.

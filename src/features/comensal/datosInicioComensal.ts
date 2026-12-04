@@ -1,4 +1,5 @@
 // Catálogo fijo de ejemplo para el inicio de comensal. Incluye distancias, calificaciones, horarios y favoritos de muestra.
+// Cada tarjeta recibe su propia imagen, distancia y calificaciones. El horario y la marca de favorito son campos opcionales.
 type RestauranteDemo = {
   nombre: string;
   cocina: string;
@@ -12,6 +13,7 @@ type RestauranteDemo = {
   favorito?: boolean;
 };
 
+// RestaurantesCercanos filtra esta lista. InicioComensalPage usa la primera entrada para la visita de ejemplo y la marca favorito para su actividad.
 export const restaurantesDemo: RestauranteDemo[] = [
   { nombre: "Don Pepe Burger", cocina: "Hamburguesas", plato: "Hamburguesa clásica", imagen: "/media/publico/inicio1.png", distancia: "450 m", google: "4.4", cowpay: "4.7", favorito: true },
   { nombre: "La Esquina Pizza", cocina: "Italiana", plato: "Pizza margarita", imagen: "/media/publico/pararestaurantes1.png", distancia: "1,2 km", google: "4.2", cowpay: "4.5", horario: "Abierto" },

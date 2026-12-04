@@ -13,6 +13,7 @@ type PageProps = {
 
 export default async function Page({ searchParams }: PageProps) {
   const parametros = await searchParams;
+  // Si el retorno trae un error o repite token en la URL, RestablecerPage recibe undefined y ofrece pedir otro enlace.
   const token = !parametros.error && typeof parametros.token === "string"
     ? parametros.token
     : undefined;

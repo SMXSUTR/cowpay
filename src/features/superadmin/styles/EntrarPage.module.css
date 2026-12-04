@@ -8,6 +8,7 @@
   min-height: 100svh;
 }
 
+/* La imagen es un fondo decorativo que ocupa una columna de la cuadrícula. */
 .imagen {
   background:
     linear-gradient(180deg, rgb(29 21 16 / 8%) 35%, rgb(29 21 16 / 32%)),
@@ -22,6 +23,7 @@
   background: #fff7ed;
 }
 
+/* El ancho máximo de 440 px mantiene juntos los campos y el botón, incluso en pantallas amplias. */
 .tarjeta {
   display: flex;
   flex-direction: column;
@@ -56,6 +58,7 @@
   text-align: center;
 }
 
+/* La coma permite que se cumpla cualquiera de las dos condiciones. La segunda cubre pantallas relativamente altas que todavía serían demasiado estrechas para dos columnas. */
 @media (max-width: 768px), (max-width: 1100px) and (max-aspect-ratio: 3 / 2) {
   .pagina {
     grid-template-columns: 1fr;

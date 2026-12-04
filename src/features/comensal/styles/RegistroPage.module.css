@@ -1,9 +1,11 @@
 /* Extiende los estilos de acceso para las filas del registro, el consentimiento y la confirmación de cuenta. */
+/* Estas variables fijan la altura del campo y la separación de la etiqueta. Los campos las leen desde EntrarPage.module.css. */
 .pagina {
   --altura-entrada: 46px;
   --espacio-etiqueta: 9px;
 }
 
+/* El panel centra el formulario y acceso le pone un máximo de 590 px para mantenerlo legible. */
 .panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -24,6 +26,7 @@
   margin-top: 20px;
 }
 
+/* Las parejas de campos, como nombre y usuario, se reparten en dos columnas iguales que pueden encogerse. */
 .fila {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -37,6 +40,7 @@
   font-size: 0.8125rem;
 }
 
+/* La primera columna tiene el ancho de la casilla; la segunda ocupa el resto con el texto y el aviso de error. */
 .terminos {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -69,6 +73,7 @@
   background: #f8faf7;
 }
 
+/* RegistroPage usa esta tarjeta cuando se crea la cuenta. El título recibe el foco para que se anuncie el resultado. */
 .confirmacion {
   display: grid;
   gap: 14px;
@@ -92,6 +97,7 @@
   margin-top: 4px;
 }
 
+/* Con 960 px o menos, los campos de cada fila se apilan y la casilla crece para pulsarla mejor. */
 @media (width <= 960px) {
   .acceso {
     width: min(100%, 480px);
@@ -115,12 +121,14 @@
   }
 }
 
+/* En móvil horizontal hay menos alto; se acerca el formulario a la cabecera. */
 @media (width <= 960px) and (max-height: 500px) and (orientation: landscape) {
   .acceso {
     padding-top: 16px;
   }
 }
 
+/* En una pantalla ancha pero baja, se acortan campos y espacios para que quepan más filas. */
 @media (width > 960px) and (max-height: 740px) {
   .pagina {
     --altura-entrada: 40px;

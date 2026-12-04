@@ -10,6 +10,7 @@
   background: #fff;
 }
 
+/* El degradado mantiene el contraste del texto sobre la foto. */
 .imagen {
   display: flex;
   flex-direction: column;
@@ -153,6 +154,7 @@
   background: var(--fondo-campo);
 }
 
+/* :has detecta el foco en el input y dibuja el borde en el contenedor. */
 .entrada:has(input:focus) {
   outline: 2px solid var(--acento);
   outline-offset: -1px;
@@ -264,6 +266,7 @@
   color: #06524b;
 }
 
+/* El aviso solo recibe margen y fondo cuando el componente tiene un mensaje. */
 .error:not(:empty) {
   display: flex;
   gap: 8px;
@@ -282,6 +285,7 @@
   flex: none;
 }
 
+/* Recorta visualmente el estado de envío y conserva el anuncio para el lector de pantalla. */
 .soloLectores {
   position: absolute;
   width: 1px;

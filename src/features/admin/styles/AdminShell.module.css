@@ -2,6 +2,7 @@
    Estructura del panel de administrador
    ========================================================= */
 
+/* La cuadrícula reserva 240 px para la barra lateral. `100dvh` sigue la altura visible aunque cambien las barras del navegador. */
 .contenedor {
   display: grid;
   grid-template-columns: 240px 1fr;
@@ -11,6 +12,7 @@
   background: #f8fafc;
 }
 
+/* La fila `auto` toma la altura de `AdminTopbar`. `minmax(0, 1fr)` deja el resto al contenido sin empujar la barra. */
 .derecha {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
@@ -18,6 +20,7 @@
   min-height: 0;
 }
 
+/* `overflow-y: auto` permite desplazar solo la página interior cuando su contenido supera la altura disponible. */
 .contenido {
   overflow-y: auto;
   scrollbar-width: thin;

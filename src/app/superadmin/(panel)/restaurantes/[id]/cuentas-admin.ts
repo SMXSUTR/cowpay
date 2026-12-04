@@ -23,6 +23,7 @@ function revocarSesiones(ahora: Date) {
 }
 
 export async function crearAdmin(restauranteId: string, datos: FormData) {
+  // Las acciones de los formularios vuelven a comprobar la sesión al recibir la petición, aunque la ficha también esté protegida.
   await requerirSesionSuperadmin();
   const perfil = leerDatosPersonal(datos);
   const password = datos.get("password");
@@ -66,6 +67,7 @@ export async function editarAdmin(restauranteId: string, id: string, datos: Form
         data: { name: perfil.name, updatedAt: new Date() },
         select: { email: true },
       });
+      // Cambiar solo el nombre conserva las sesiones. Un correo distinto reinicia su verificación y revoca el acceso anterior.
       if (anterior.email === perfil.email) return;
 
       await tx.admin.update({
@@ -106,6 +108,7 @@ export async function cambiarEstadoAdmin(restauranteId: string, id: string, acti
 }
 
 function resultadoError(error: unknown) {
+  // Los errores de restricción única o registro ausente se convierten en resultados que la interfaz puede mostrar.
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
     if (error.code === "P2002") return "correo-ocupado";
     if (error.code === "P2025") return "cuenta-no-encontrada";

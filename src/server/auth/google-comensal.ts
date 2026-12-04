@@ -1,3 +1,5 @@
+// El ID identifica nuestro cliente OAuth. El secreto permite al servidor autenticarse ante Google.
+// select_account le pide a Google que muestre la lista de cuentas para elegir.
 const clientId = process.env.GOOGLE_CLIENT_ID?.trim();
 const clientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
 

@@ -1,9 +1,12 @@
+/* La coma aplica el mismo diseño a los dos selectores. minmax(0, 1fr) deja
+   que la única columna se reduzca sin tomar el ancho mínimo del contenido. */
 .formulario,
 .campo {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* Separa los campos y el botón. El gap interno de .campo separa etiqueta y entrada. */
 .formulario {
   gap: 16px;
 }
@@ -13,11 +16,14 @@
   gap: 7px;
 }
 
+/* El espacio en el selector apunta a cualquier label dentro de .campo. */
 .campo label {
   font-size: 0.875rem;
   font-weight: 600;
 }
 
+/* composes añade el estilo base del campo compartido. Flex coloca ícono,
+   input y botón del ojo en una misma fila y los centra en vertical. */
 .entrada {
   composes: campo from "../../features/personal/CampoConIcono.module.css";
   --fondo-campo: #fff;
@@ -38,12 +44,16 @@
   outline-offset: -1px;
 }
 
+/* > selecciona solo el ícono que cuelga directamente de .entrada.
+   flex: none conserva su tamaño cuando la fila se hace estrecha. */
 .entrada > svg {
   flex: none;
   color: #526078;
   pointer-events: none;
 }
 
+/* El input ocupa el espacio sobrante. Su fondo transparente deja ver
+   el color del contenedor a lo largo de toda la fila. */
 .entrada input {
   flex: 1;
   min-width: 0;
@@ -57,6 +67,7 @@
   font: inherit;
 }
 
+/* Los pseudo-elementos apuntan al texto de ejemplo y al ojo nativo de Edge. */
 .entrada input::placeholder {
   color: #526078;
 }
@@ -65,6 +76,7 @@
   display: none;
 }
 
+/* El botón del ojo ocupa 44 px de ancho. Grid y place-items centran el ícono. */
 .visibilidad {
   display: grid;
   flex: 0 0 44px;
@@ -96,6 +108,7 @@
   cursor: pointer;
 }
 
+/* :not(:disabled) reserva el cambio de color para botones que se pueden pulsar. */
 .boton:hover:not(:disabled) {
   background: var(--acento-oscuro);
 }
@@ -105,6 +118,7 @@
   cursor: wait;
 }
 
+/* Flex mantiene el ícono junto a la primera línea aunque el mensaje ocupe varias. */
 .error {
   display: flex;
   align-items: flex-start;
@@ -122,6 +136,7 @@
   flex: none;
 }
 
+/* Centra el enlace de recuperación y le da altura suficiente para pulsarlo. */
 .enlace {
   display: flex;
   align-items: center;
@@ -135,6 +150,8 @@
   text-underline-offset: 3px;
 }
 
+/* :focus-visible dibuja el contorno cuando el navegador debe mostrar el foco,
+   por ejemplo al recorrer los controles con Tab. */
 .boton:focus-visible,
 .visibilidad:focus-visible,
 .enlace:focus-visible {

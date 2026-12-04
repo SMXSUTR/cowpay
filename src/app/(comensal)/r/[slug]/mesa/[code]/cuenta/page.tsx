@@ -6,6 +6,7 @@ type PageProps = {
 };
 
 export default async function Page({ params }: PageProps) {
+  // CuentaMesaPage recibe el slug del restaurante y el código de mesa, sin datos de consumo.
   const { slug, code } = await params;
   return <CuentaMesaPage slug={slug} code={code} />;
 }

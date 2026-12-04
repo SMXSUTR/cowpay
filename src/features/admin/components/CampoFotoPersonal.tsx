@@ -7,6 +7,7 @@ import styles from "../styles/PersonalPage.module.css";
 const preparandoFoto = "Preparando la foto…";
 
 export function CampoFotoPersonal({ tieneFoto = false }: { tieneFoto?: boolean }) {
+  // El ID enlaza los textos de ayuda y estado con el campo. La referencia permite limpiar el selector y devolverle el foco.
   const id = useId();
   const entrada = useRef<HTMLInputElement>(null);
   const [mensaje, setMensaje] = useState("");
@@ -44,6 +45,7 @@ export function CampoFotoPersonal({ tieneFoto = false }: { tieneFoto?: boolean }
     }
   }
 
+  // Quitar la selección limpia el archivo nuevo. La casilla `quitarFoto` es la que solicita borrar la foto guardada.
   function quitarSeleccion() {
     const input = entrada.current;
     if (!input) return;

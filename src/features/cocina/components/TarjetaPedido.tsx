@@ -25,6 +25,7 @@ function claseTiempo(minutos: number) {
 // Tarjeta de un pedido en el tablero de cocina.
 export function TarjetaPedido({ pedido, onAvanzar }: TarjetaPedidoProps) {
   // Minutos siempre con dos cifras: 4 -> "04".
+  // Los minutos los entrega InicioCocinaPage con el pedido de ejemplo. Aquí solo se formatean.
   const minutosTexto = String(pedido.minutos).padStart(2, "0");
 
   return (
@@ -69,6 +70,7 @@ export function TarjetaPedido({ pedido, onAvanzar }: TarjetaPedidoProps) {
       )}
 
       {/* Botón que mueve el pedido a la siguiente columna */}
+      {/* Al pulsar el botón, InicioCocinaPage recibe el id y decide qué estado sigue. */}
       <button
         type="button"
         className={

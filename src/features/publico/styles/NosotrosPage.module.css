@@ -3,6 +3,7 @@
   color: #17221b;
 }
 
+/* La introducción y la historia comparten un máximo de 1200 px. margin-inline: auto las centra horizontalmente. */
 .presentacion,
 .historia {
   width: calc(100% - 40px);
@@ -36,6 +37,7 @@
   margin: 0;
 }
 
+/* La historia dispone texto e imágenes en dos columnas. minmax permite que ambas se estrechen sin que el contenido empuje la página. */
 .historia {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -58,6 +60,7 @@
   margin-bottom: 0;
 }
 
+/* La galería tiene dos columnas. Los recortes secundarios guardan forma 3:2 y object-fit: cover rellena cada recuadro. */
 .galeria {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -73,6 +76,7 @@
   object-fit: cover;
 }
 
+/* 1 / -1 va desde el primer hasta el último borde de la cuadrícula, así la foto principal ocupa las dos columnas. */
 .galeria .fotoPrincipal {
   grid-column: 1 / -1;
   aspect-ratio: 16 / 9;
@@ -103,6 +107,7 @@
   line-height: 1.6;
 }
 
+/* Equipo y principios usan la misma cuadrícula de tres columnas y el mismo ancho máximo. */
 .tarjetasEquipo,
 .tarjetasPrincipios {
   display: grid;
@@ -169,6 +174,7 @@
   color: #21532b;
 }
 
+/* En pantallas anchas el relleno alinea el texto a un espacio de 1200 px; max garantiza al menos 20 px en pantallas pequeñas. */
 .sena {
   padding: 48px max(20px, calc((100% - 1200px) / 2));
   background: #21532b;
@@ -182,6 +188,7 @@
   line-height: 1.6;
 }
 
+/* La historia pasa a una columna y las tarjetas a dos. Se reducen los márgenes y los títulos. */
 @media (max-width: 760px) {
   .presentacion,
   .historia {
@@ -224,6 +231,7 @@
   }
 }
 
+/* En el ancho más estrecho, equipo y principios pasan a una sola columna. */
 @media (max-width: 520px) {
   .tarjetasEquipo,
   .tarjetasPrincipios {

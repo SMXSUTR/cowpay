@@ -6,11 +6,13 @@
   background: #f4f7fb;
 }
 
+/* `min-width: 0` permite que el contenido se reduzca dentro de la segunda columna, incluso si contiene una tabla ancha. */
 .main {
   min-width: 0;
   padding: 28px 30px;
 }
 
+/* La navegación pasa encima de la página y el cuerpo reduce el relleno para aprovechar el ancho. */
 @media (max-width: 760px) {
   .shell {
     grid-template-columns: 1fr;

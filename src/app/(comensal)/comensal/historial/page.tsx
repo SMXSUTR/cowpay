@@ -3,6 +3,7 @@ import { HistorialPage } from "../../../../features/comensal/pages/HistorialPage
 import { requerirSesionComensal } from "../../../../server/auth/comensal";
 
 export default async function Page() {
+  // La comprobación ocurre en el servidor antes de entregar HistorialPage. La vista todavía no recibe visitas ni recibos.
   await requerirSesionComensal();
   return <HistorialPage />;
 }

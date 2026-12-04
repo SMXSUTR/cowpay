@@ -2,6 +2,16 @@
 
 Para instalarlo, configurar la base y probar el correo, sigue [Instalar y probar CowPay](instalar-cowpay.md).
 
+## Si solo has trabajado con HTML y CSS
+
+Empieza por una pantalla que ya conozcas. En `src/app`, un `page.tsx` es lo que aparece al abrir una URL. Ese archivo suele cargar otro componente de `src/features`, que contiene el formulario o la tabla. En un componente verás etiquetas como `<section>` y otras con mayúscula, como `<FormularioAcceso>`. Las de mayúscula son piezas del proyecto. Busca su `import` arriba para pasar al archivo donde se construyen.
+
+Al pasar de un archivo al otro, fíjate en lo que aparece entre las etiquetas y en lo que se escribe junto al nombre. En `<FormularioAcceso alEnviar={iniciarSesion}> … </FormularioAcceso>`, los campos de adentro llegan con el nombre `children`. `alEnviar` es como entregar una función al formulario para que la use cuando la persona pulse **Entrar**. El [ejemplo de login](#sigue-un-login-de-principio-a-fin) sigue esa llamada hasta la base de datos.
+
+Para explicar un estilo, empieza por el `className`. Si ves `className={styles.entrada}` en el [formulario de Admin](../src/components/ui/FormularioInicioSesion.tsx), busca `.entrada` en [su CSS](../src/components/ui/FormularioInicioSesion.module.css). Ahí `display: flex` pone el ícono, el campo y el botón del ojo en una fila. `.entrada:focus-within` pinta el contorno de toda la fila cuando uno de sus controles tiene el foco. En estilos que tienen `@media`, lee primero la condición de ancho y después qué valores se reemplazan al cumplirse.
+
+Cuando el código dice **servidor**, se refiere al programa que recibe lo que envía el navegador. **API** es la forma en que el navegador se comunica con ese programa. **Sesión** es el acceso que queda abierto tras iniciar sesión. En el navegador se guarda una **cookie**, un dato que el servidor puede leer cuando se abre otra página para reconocer ese acceso.
+
 ## Qué hace cada herramienta
 
 | Herramienta | Para qué la usamos |
@@ -26,7 +36,19 @@ Para instalarlo, configurar la base y probar el correo, sigue [Instalar y probar
 
 En Next.js, los archivos de `app` renderizan en el servidor por defecto. Un componente con `"use client"` puede responder a clics, cambiar la visibilidad de una clave o procesar una foto en el navegador. Un formulario puede acabar en una acción `"use server"` que comprueba permisos, consulta Prisma y devuelve el resultado a la página. Los secretos de SMTP, autenticación y PostgreSQL se leen en el servidor.
 
-`package.json` define los comandos y las dependencias directas. `pnpm-lock.yaml` fija sus versiones resueltas y `pnpm-workspace.yaml` autoriza los scripts de instalación que usa el proyecto. `tsconfig.json` ajusta la comprobación de tipos. `prisma7.config.ts` indica a Prisma CLI dónde están el esquema y las migraciones, y qué URL usar.
+### Archivos que preparan el proyecto
+
+| Archivo | Qué puedes leer ahí |
+| --- | --- |
+| [package.json](../package.json) | `scripts` dice qué ejecutan `pnpm dev`, `pnpm build` y `pnpm start`. `dependencies` enumera lo que usa la app y `devDependencies` las herramientas para trabajar en el código. |
+| [pnpm-lock.yaml](../pnpm-lock.yaml) | pnpm escribe las versiones exactas de cada paquete, incluidos los que instala por debajo. Así el equipo instala la misma combinación. |
+| [pnpm-workspace.yaml](../pnpm-workspace.yaml) | Autoriza a Prisma y esbuild a ejecutar sus pasos de preparación cuando pnpm instala los paquetes. |
+| [tsconfig.json](../tsconfig.json) | `compilerOptions` le indica a TypeScript cómo revisar el proyecto, cómo tratar las etiquetas de React y qué partes comprobar. `include` y `exclude` controlan los archivos que entran en esa revisión. |
+| [prisma7.config.ts](../prisma7.config.ts) | Le indica a Prisma dónde leer el esquema, dónde buscar las migraciones y con qué URL conectarse al ejecutar sus comandos. |
+| [migration_lock.toml](../prisma/migrations/migration_lock.toml) | Indica que el historial de migraciones se creó para PostgreSQL. Lo administra Prisma. |
+| [.gitignore](../.gitignore) | Indica qué archivos locales omite Git, por ejemplo las claves de `.env`, las dependencias y el código que genera Prisma. |
+
+Las imágenes de `public/media` y los PDF son recursos del proyecto. Los JSON de Figma y Jira guardan datos de planificación. Los archivos dentro de `.agents`, `.claude` y `.windsurf` son guías de herramientas, mientras que `skills-lock.json` registra esas guías instaladas.
 
 ## El recorrido del acceso
 
@@ -36,6 +58,16 @@ En Next.js, los archivos de `app` renderizan en el servidor por defecto. Un comp
 4. Al cerrar sesión, el servidor revoca la sesión actual. El proyecto limita las sesiones a dos horas desde su creación. «Recordarme» controla la persistencia de la cookie en el navegador dentro de ese límite.
 
 El código de [Mesero](../src/server/auth/mesero.ts) es un buen ejemplo corto. [El acceso de personal](../src/server/auth/personal.ts) reutiliza la configuración para Mesero, Cocina y Caja con modelos y cookies separados. Comensal también admite nombre de usuario y, si está configurado, Google.
+
+### Sigue un login de principio a fin
+
+1. En [EntrarPage.tsx](../src/features/comensal/pages/EntrarPage.tsx), los campos tienen `name="identificador"` y `name="password"`. Al pulsar **Entrar**, [FormularioAcceso.tsx](../src/features/comensal/components/FormularioAcceso.tsx) crea un `FormData` con esos nombres y llama a `iniciarSesion(datos)` a través de `alEnviar`.
+2. `iniciarSesion` está marcada con `async`, así que devuelve una promesa. Dentro, `await` espera la respuesta de la API y luego continúa la función. Con un valor como `ana@ejemplo.com` usa `signIn.email`. Con `ana` usa `signIn.username`. [auth-client.ts](../src/features/comensal/auth-client.ts) coloca ambas peticiones bajo `/api/auth/comensal`.
+3. [route.ts](../src/app/api/auth/comensal/%5B...all%5D/route.ts) recibe la petición y la pasa a Better Auth. En [comensal.ts](../src/server/auth/comensal.ts), `prismaAdapter(prisma, ...)` conecta Better Auth al cliente de Prisma. [prisma.ts](../src/server/db/prisma.ts) crea ese cliente usando `DATABASE_URL` del servidor.
+4. Better Auth busca la cuenta en `Comensal`, compara la contraseña enviada con el hash de `CredencialComensal` y, si coincide, crea una fila en `SessionComensal`. La respuesta HTTP indica al navegador que guarde la cookie de sesión.
+5. `iniciarSesion` devuelve `null` si la API confirmó el acceso o un mensaje si falló. Con `null`, el formulario ejecuta `alCompletar`, que abre `/comensal`. El [layout de comensal](../src/app/%28comensal%29/comensal/layout.tsx) comprueba la sesión a partir de la cookie antes de mostrar el panel.
+
+Para seguir otro formulario, empieza por `onSubmit` o `action`. Busca qué nombres lee en `FormData`, qué función se llama y en qué punto consulta Prisma. En [Cuentas de personal](../src/app/admin/%28panel%29/personal/page.tsx), por ejemplo, el formulario pasa los campos a la acción `gestionarPersonal`. Su caso `"editar"` llama a `editarCuentaPersonal`, que abre la transacción que guarda la cuenta.
 
 ## Cómo se organizan las cuentas
 
@@ -47,10 +79,15 @@ El correo es único dentro de la tabla del rol. Un mismo correo puede existir en
 
 | Migraciones | Qué agregaron o cambiaron |
 | --- | --- |
-| Base inicial, estado de restaurante y accesos por perfil | Crearon las cuentas y restaurantes, agregaron el estado del negocio y separaron las credenciales y sesiones por rol. |
-| Correo por restaurante y retorno a correo único | Primero se probó la unicidad por restaurante. La segunda migración restauró el correo único por cargo, como está hoy. |
-| Recuperación y teléfono de personal | Agregaron el estado de la cuenta, la tabla de solicitudes y la columna opcional de teléfono. El formulario actual prescinde del teléfono. |
-| Límite de dos horas y gestión de Admin | Recortaron las sesiones previas y agregaron a Admin un estado y una fecha de revocación de sesiones. |
+| [Base inicial](../prisma/migrations/20261201022803_init_cowpay/migration.sql) | Crea los restaurantes y las primeras tablas de cuentas. |
+| [Estado del restaurante](../prisma/migrations/20261202023532_agregar_estado_restaurante/migration.sql) | Agrega la opción de marcar un restaurante como activo o inactivo. |
+| [Accesos por perfil](../prisma/migrations/20261202030343_agregar_accesos_por_perfil/migration.sql) | Separa las credenciales y las sesiones de los distintos cargos. |
+| [Correo de personal por restaurante](../prisma/migrations/20261203000000_correo_personal_por_restaurante/migration.sql) | En ese punto, un correo podía repetirse en el mismo cargo si pertenecía a otro restaurante. |
+| [Regreso a correo único por cargo](../prisma/migrations/20261203143000_restablecer_correo_unico_personal/migration.sql) | Restaura el correo único en cada tabla de personal, como está hoy. |
+| [Gestión y recuperación de personal](../prisma/migrations/20261203150000_gestion_y_recuperacion_personal/migration.sql) | Agrega cuentas activas e inactivas y permite guardar las solicitudes de cambio de clave. |
+| [Teléfono del personal](../prisma/migrations/20261203160000_telefono_personal/migration.sql) | Agrega una columna opcional de teléfono. El formulario actual prescinde de ella. |
+| [Sesiones de dos horas](../prisma/migrations/20261203170000_limitar_sesiones_a_dos_horas/migration.sql) | Ajusta la fecha de vencimiento de las sesiones que ya existían. |
+| [Gestión de cuentas de Admin](../prisma/migrations/20261204000000_gestion_cuentas_admin/migration.sql) | Permite marcar un Admin como inactivo y guardar desde cuándo sus sesiones anteriores se dan por cerradas. |
 
 Prisma registra las migraciones aplicadas y su suma de comprobación. Cualquier ajuste futuro al esquema se incorpora con una nueva migración.
 

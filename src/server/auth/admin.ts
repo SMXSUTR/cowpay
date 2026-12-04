@@ -11,6 +11,8 @@ import { duracionSesionCowPay, limitarVencimientoSesion } from "./duracion-sesio
 
 // El corte invalida una sesión iniciada en paralelo con la revocación.
 function buscarAdminActivo(id: string, inicioSesion: Date) {
+  // where exige el ID, una cuenta activa y que la sesión sea posterior al último corte.
+  // OR permite también entrar si nunca se revocaron sesiones de esa cuenta.
   return prisma.admin.findUnique({
     where: {
       id,
@@ -38,6 +40,7 @@ export const authAdmin = betterAuth({
   account: { modelName: "CredencialAdmin" },
   verification: { modelName: "VerificacionAdmin" },
   session: { modelName: "SessionAdmin", ...duracionSesionCowPay },
+  // Better Auth revisa esta función antes de abrir una sesión nueva.
   databaseHooks: {
     session: {
       create: {
@@ -73,6 +76,7 @@ export const requerirSesionAdmin = cache(async () => {
 
 export const obtenerIdentidadAdmin = cache(async () => {
   const session = await requerirSesionAdmin();
+  // El ID sale de la sesión validada. select pide a PostgreSQL solo el nombre.
   const restaurante = await prisma.restaurante.findUnique({
     where: { id: session.user.restauranteId },
     select: { nombre: true },

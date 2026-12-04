@@ -7,10 +7,12 @@ import { RestaurantesCercanos } from "../components/RestaurantesCercanos";
 import { restaurantesDemo } from "../datosInicioComensal";
 import styles from "../styles/InicioComensalPage.module.css";
 
+// La actividad lateral toma un restaurante fijo y deriva los favoritos del mismo arreglo que usa el catálogo.
 const ultimaVisita = restaurantesDemo[0];
 const favoritos = restaurantesDemo.filter((restaurante) => restaurante.favorito);
 
 export function InicioComensalPage({ nombre }: { nombre: string }) {
+  // La ruta envía el nombre completo de la sesión; el saludo toma la primera palabra y tiene un texto de respaldo.
   const primerNombre = nombre.trim().split(/\s+/)[0];
   return (
     <main className={styles.page}>
@@ -19,8 +21,10 @@ export function InicioComensalPage({ nombre }: { nombre: string }) {
         <p>¿Dónde vas a comer hoy?</p>
       </header>
 
+      {/* Este campo y el de NavCuentaComensal leen el mismo contexto; las clases de CSS deciden dónde se muestra cada uno. */}
       <BuscadorComensal className={styles.buscadorMovil} />
 
+      {/* Este panel muestra instrucciones; el escaneo se hace con la aplicación de cámara del teléfono. */}
       <details className={styles.qr}>
         <summary>
           <span className={styles.iconoQr}><Camera size={23} aria-hidden="true" /></span>
@@ -37,6 +41,7 @@ export function InicioComensalPage({ nombre }: { nombre: string }) {
       </details>
 
       <div className={styles.inicio}>
+        {/* RestaurantesCercanos aplica el filtro en el navegador sobre la lista de ejemplo. */}
         <RestaurantesCercanos />
 
         <aside className={styles.actividad} aria-label="Actividad de tu cuenta">

@@ -3,6 +3,7 @@ import { InicioComensalPage } from "../../../features/comensal/pages/InicioComen
 import { requerirSesionComensal } from "../../../server/auth/comensal";
 
 export default async function Page() {
+  // La sesión aporta user.name. InicioComensalPage lo usa para el saludo y mantiene separados los datos de demostración.
   const { user } = await requerirSesionComensal();
   return <InicioComensalPage nombre={user.name} />;
 }

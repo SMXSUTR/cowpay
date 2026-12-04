@@ -54,6 +54,7 @@
   font-weight: 700;
 }
 
+/* Flexbox alinea los controles con sus botones en la base. `flex-wrap` los deja pasar a otra fila si hace falta. */
 .filtros {
   display: flex;
   align-items: flex-end;
@@ -66,6 +67,7 @@
   flex: 1 1 170px;
 }
 
+/* `>` busca una etiqueta hija directa. `:first-child` aplica más ancho inicial al campo de búsqueda. */
 .filtros > label:first-child {
   flex-basis: 250px;
 }
@@ -194,6 +196,7 @@
   display: block;
 }
 
+/* El icono se ancla dentro del campo y este deja relleno a su izquierda para que el texto no lo tape. */
 .buscador svg {
   position: absolute;
   inset: 0 auto 0 10px;
@@ -253,6 +256,7 @@
   flex: none;
 }
 
+/* Ambos estados del restaurante comparten el tamaño de insignia y luego cada uno recibe sus colores. */
 .activo,
 .inactivo {
   display: inline-block;
@@ -309,6 +313,7 @@
   color: var(--naranja-oscuro);
 }
 
+/* La cuadrícula de campos se convierte en una sola columna y los botones de los filtros se acomodan al ancho disponible. */
 @media (max-width: 620px) {
   .campos {
     grid-template-columns: minmax(0, 1fr);

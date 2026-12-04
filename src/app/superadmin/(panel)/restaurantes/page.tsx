@@ -8,6 +8,7 @@ export default async function Page({ searchParams }: {
   await requerirSesionSuperadmin();
 
   const { q, estado: filtro } = await searchParams;
+  // Los filtros vienen del formulario GET. Se acepta una sola búsqueda de hasta 120 caracteres y los estados permitidos.
   const busqueda = typeof q === "string" ? q.trim().slice(0, 120) : "";
   const estado = filtro === "ACTIVO" || filtro === "INACTIVO" ? filtro : undefined;
   // Se escapan los comodines de LIKE para que la búsqueda por nombre o NIT trate esos caracteres como texto literal.
@@ -24,5 +25,6 @@ export default async function Page({ searchParams }: {
     orderBy: [{ nombre: "asc" }, { id: "asc" }],
   });
 
+  // La vista recibe resultados filtrados. `busqueda` y `estado` también mantienen visible la selección al recargar la página.
   return <RestaurantesPage restaurantes={restaurantes} busqueda={busqueda} estado={estado} />;
 }

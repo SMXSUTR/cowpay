@@ -3,6 +3,7 @@
   padding: 24px;
 }
 
+/* El selector descendente alcanza al `h1` de esta vista. El relleno de `.page` ya separa el título del borde. */
 .page h1 {
   margin-top: 0;
 }

@@ -2,6 +2,8 @@
 
 Proyecto de etapa lectiva del SENA.
 
+Para arrancar la versión actual, sigue [Instalar y probar CowPay](docs/instalar-cowpay.md). Para la exposición del equipo, abre [Cómo funciona CowPay](docs/backend-para-el-equipo.md).
+
 Vamos a construir el frontend de CowPay a partir de nuestro [diseño en Figma](https://www.figma.com/design/Jl44XTkbSj8jzWkU3n4VG1/COMPLETE-COWPAY-DESING?node-id=0-1). Esta es nuestra puerta de entrada: primero entendemos qué vamos a hacer, instalamos las herramientas y abrimos el proyecto; después practicamos los componentes y trabajamos en nuestra tarea.
 
 **Entrega final: 7 de diciembre de 2026.** Periodo reprogramado del sprint: **21 de noviembre al 4 de diciembre de 2026**. La primera jornada de apoyo en el SENA es el lunes 23; el fin de semana no es obligatorio.

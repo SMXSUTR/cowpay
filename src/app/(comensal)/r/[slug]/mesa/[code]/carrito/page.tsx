@@ -6,6 +6,7 @@ type PageProps = {
 };
 
 export default async function Page({ params }: PageProps) {
+  // El carrito recibiría su contexto de restaurante y mesa de estos segmentos; por ahora CarritoMesaPage solo los muestra.
   const { slug, code } = await params;
   return <CarritoMesaPage slug={slug} code={code} />;
 }

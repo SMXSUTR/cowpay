@@ -1,4 +1,5 @@
 /* Organiza los pasos de la portada en tres columnas y los apila cuando el ancho disponible se reduce. */
+/* InicioPublicoPage usa esta clase para repartir las tres tarjetas en partes iguales. El máximo limita el ancho total del grupo. */
 .pasos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -10,6 +11,7 @@
 
 }
 
+/* El alto mínimo da un tamaño parejo a las tarjetas en escritorio. En móvil cada una se ajusta al texto que contiene. */
 .paso {
   min-height: 174px;
   padding: 20px;
@@ -18,6 +20,7 @@
   border-radius: 16px;
 }
 
+/* Flex alinea el número junto al título. El número conserva su círculo de 28 px aunque el título necesite más de una línea. */
 .pasoTitulo {
   display: flex;
   align-items: center;
@@ -53,6 +56,7 @@
   line-height: 1.5;
 }
 
+/* Con 700 px o menos, la cuadrícula pasa a una columna. Se quita la altura mínima y se reduce el relleno de la tarjeta. */
 @media (max-width: 700px) {
   .pasos {
     grid-template-columns: minmax(0, 1fr);

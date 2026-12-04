@@ -8,6 +8,7 @@ type PageProps = {
 
 export default async function Page({ params }: PageProps) {
   await requerirSesionComensal();
+  // Next.js resuelve [id] a partir de la URL después de comprobar la sesión. ReciboDetallePage recibe ese texto tal como llega.
   const { id } = await params;
   return <ReciboDetallePage id={id} />;
 }

@@ -20,6 +20,7 @@ async function cerrarSesion() {
 }
 
 export function SuperadminHeader({ nombre, correo }: SuperadminHeaderProps) {
+  // La navegación recibe la identidad desde el layout y ejecuta `cerrarSesion` mediante su formulario de salida.
   return (
     <aside className={styles.sidebar}>
       <Link href="/superadmin" className={styles.brand} aria-label="CowPay, inicio">

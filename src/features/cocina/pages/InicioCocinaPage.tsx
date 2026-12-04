@@ -68,6 +68,7 @@ export function InicioCocinaPage() {
 
     const nuevoEstado = siguienteEstado[pedido.estado];
 
+    // null representa el paso final. El pedido se retira en vez de crear una cuarta columna.
     if (nuevoEstado === null) {
       setPedidos(pedidos.filter((p) => p.id !== id));
       setEntregados(entregados + 1);
@@ -75,6 +76,7 @@ export function InicioCocinaPage() {
     }
 
     setPedidos(
+      // map crea una lista nueva. Para el pedido elegido, ...p copia sus datos antes de cambiar el estado.
       pedidos.map((p) => (p.id === id ? { ...p, estado: nuevoEstado } : p)),
     );
   }
@@ -141,6 +143,7 @@ export function InicioCocinaPage() {
                   <p>{columna.vacio.texto}</p>
                 </div>
               ) : (
+                // Cada tarjeta recibe el pedido y la función que llama al pulsar su botón.
                 enColumna.map((pedido) => (
                   <TarjetaPedido
                     key={pedido.id}

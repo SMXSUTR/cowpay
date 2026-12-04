@@ -6,6 +6,7 @@ type PageProps = {
 };
 
 export default async function Page({ params }: PageProps) {
+  // DividirCuentaMesaPage conserva el slug y el código para ubicar la mesa; la división aún no se calcula aquí.
   const { slug, code } = await params;
   return <DividirCuentaMesaPage slug={slug} code={code} />;
 }

@@ -1,3 +1,4 @@
+/* `place-items: center` centra la tarjeta de cambio de contraseña. `100svh` usa la altura de la pantalla con las barras del navegador visibles. */
 .pagina {
   --fondo: #faf7f5;
   --fondo-campo: #fffaf7;
@@ -65,6 +66,7 @@
   font-weight: 700;
 }
 
+/* Flexbox pone el icono al lado del campo. La altura mínima de 50 px deja espacio para pulsarlo con facilidad. */
 .entrada {
   display: flex;
   align-items: center;
@@ -120,6 +122,7 @@
   cursor: pointer;
 }
 
+/* El color responde al puntero solo si el botón está disponible. El estado desactivado tiene su propia regla. */
 .boton:hover:not(:disabled) {
   background: var(--acento-oscuro);
 }
@@ -151,6 +154,7 @@
   outline-offset: 3px;
 }
 
+/* El mensaje de error tiene fondo, borde y texto propios para destacarse debajo del formulario. */
 .error {
   margin: 0;
   padding: 12px;

@@ -6,6 +6,7 @@ import { cargosPersonal, esCargoPersonal, type CargoPersonal } from "../../featu
 import { notificarCambioDeClavePersonal } from "./correo-restablecimiento";
 import { restablecerClavePersonal, solicitarClavePersonal } from "./gestion-personal";
 
+// Los formularios de recuperación de caja, cocina y mesero llaman esta acción con su cargo.
 export async function enviarSolicitudPersonal(cargo: CargoPersonal, datos: FormData) {
   if (!esCargoPersonal(cargo)) return;
   const ruta = `${cargosPersonal[cargo].ruta}/recuperar`;
@@ -16,6 +17,7 @@ export async function enviarSolicitudPersonal(cargo: CargoPersonal, datos: FormD
     redirect(`${ruta}?error=correo`);
   }
 
+  // solicitarClavePersonal busca una cuenta activa y registra la solicitud para su Admin.
   try {
     await solicitarClavePersonal(cargo, email);
   } catch {
@@ -27,6 +29,7 @@ export async function enviarSolicitudPersonal(cargo: CargoPersonal, datos: FormD
   redirect(`${ruta}?enviada=1`);
 }
 
+// La página /personal/restablecer pasa el token del enlace y los campos de la nueva clave.
 export async function completarRestablecimientoPersonal(token: string, datos: FormData) {
   const clave = datos.get("clave");
   const confirmacion = datos.get("confirmacion");
@@ -39,6 +42,7 @@ export async function completarRestablecimientoPersonal(token: string, datos: Fo
     redirect(`/personal/restablecer?token=${token}&estado=clave`);
   }
 
+  // El servicio verifica el token en Prisma y devuelve la cuenta si pudo guardar la clave.
   const cuenta = await restablecerClavePersonal(token, clave).catch(() => {
     console.error("No se pudo restablecer la contraseña del personal.");
     return undefined;

@@ -17,6 +17,7 @@ const enlaces = [
 ];
 
 export function NavCuentaComensal({ nombre }: { nombre: string }) {
+  // usePathname lee la ruta actual para señalar el enlace activo y mostrar el buscador solo en /comensal.
   const ruta = usePathname();
   // Las dos primeras palabras del nombre aportan las iniciales del perfil.
   const partes = nombre.trim().split(/\s+/);
@@ -40,6 +41,7 @@ export function NavCuentaComensal({ nombre }: { nombre: string }) {
               {texto}
             </Link>
           ))}
+          {/* Los paneles usan el mismo atributo name en details para que solo quede uno abierto a la vez. */}
           <details className={styles.amigos} name="panel-comensal">
             <summary>Amigos</summary>
             <div className={styles.menuCuenta}><p>La lista de amigos estará disponible cuando se conecte esta función.</p></div>
@@ -66,6 +68,7 @@ export function NavCuentaComensal({ nombre }: { nombre: string }) {
             <div className={styles.menuCuenta}>
               <Link href="/comensal/ajustes">Mi perfil</Link>
               <Link href="/comensal/resenas">Mis reseñas</Link>
+              {/* El botón abre un formulario que llama a la acción de servidor encargada de cerrar la sesión. */}
               <BotonCerrarSesion />
             </div>
           </details>

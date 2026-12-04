@@ -13,6 +13,7 @@ try {
     );
   }
 
+  // count consulta cuántos registros hay. Si ya existe uno, la inicialización se salta.
   if ((await prisma.superAdmin.count()) > 0) {
     console.log("Ya existe una cuenta de SuperAdmin.");
   } else {

@@ -32,6 +32,7 @@ const links = [
 
 export function AdminNav() {
   const pathname = usePathname();
+  // `useState` guarda si el menú móvil está abierto. `aria-expanded` comunica ese mismo estado.
   const [menuAbierto, setMenuAbierto] = useState(false);
   const cerrarMenu = () => setMenuAbierto(false);
 
@@ -39,6 +40,7 @@ export function AdminNav() {
   const estaActivo = (href: string) =>
     href === "/admin" ? pathname === href : pathname.startsWith(href);
 
+  // La navegación aplica `.activo` según `usePathname` y cierra el menú móvil cuando se elige un enlace.
   return (
     <nav aria-label="Navegación del Administrador" className={styles.nav}>
       {/* Botón hamburguesa (solo celular) */}
@@ -97,6 +99,7 @@ export function AdminNav() {
               CowPay Gateway
             </p>
             <span className={styles.pagosEstado}>CONECTADO SECURE</span>
+            {/* El pie usa la acción `cerrarSesionAdmin`, que termina la sesión en el servidor. */}
             <form action={cerrarSesionAdmin}>
               <button type="submit" className={styles.cerrarSesion}>
                 <LogOut size={18} aria-hidden="true" />

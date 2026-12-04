@@ -8,6 +8,7 @@ export function SeccionSuperadminPage({
   titulo,
   descripcion,
 }: SeccionSuperadminPageProps) {
+  // Cada ruta pasa `titulo` y `descripcion`. La plantilla mantiene la misma estructura de contenido para todas.
   return (
     <main>
       <h1>{titulo}</h1>

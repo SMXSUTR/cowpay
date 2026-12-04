@@ -11,6 +11,7 @@ export function MesasPage() {
       <p className={styles.description}>
         Aquí mostraremos las mesas del restaurante y sus estados.
       </p>
+      {/* Cada enlace cambia [id] en la URL de MesaDetallePage. */}
       <ul>
         <li>
           <Link href="/mesero/mesas/4">Ver mesa 4</Link>

@@ -9,5 +9,6 @@ type PageProps = {
 export default async function Page({ params }: PageProps) {
   const { id } = await params;
   // Entregamos ese identificador a la página
+  // MesaDetallePage muestra el valor de mesaId en el título y enlaza al listado.
   return <MesaDetallePage mesaId={id} />;
 }

@@ -10,6 +10,7 @@
 }
 
 /* Tarjeta blanca centrada */
+/* El ancho máximo mantiene una línea de lectura corta y clamp ajusta el espacio interior entre un mínimo y un máximo. */
 .tarjeta {
   width: 100%;
   max-width: 460px;
@@ -70,6 +71,7 @@
 }
 
 /* Caja del campo con el ícono a la izquierda */
+/* La clase compartida usa --fondo-campo para conservar el color durante el autocompletado. */
 .entradaConIcono {
   composes: campo from "../../personal/CampoConIcono.module.css";
   --fondo-campo: #fcfaf9;
@@ -98,6 +100,7 @@
 }
 
 /* Al escribir, el borde toma el color del área */
+/* El campo recibe el foco y el recuadro completo cambia de color, incluido el icono. */
 .entradaConIcono:focus-within {
   border-color: #c2410c;
   box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12);

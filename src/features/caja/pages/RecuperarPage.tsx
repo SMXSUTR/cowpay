@@ -32,6 +32,7 @@ export function RecuperarPage({
         </h1>
 
         {/* Después de enviar se muestra la confirmación; antes, el formulario */}
+        {/* La confirmación no revela si hay una cuenta activa con ese correo. */}
         {enviada ? (
           <p className={styles.confirmacion} role="status">
             <CircleCheck size={20} aria-hidden="true" />
@@ -46,6 +47,7 @@ export function RecuperarPage({
 
             <form className={styles.formulario} action={enviarSolicitudCaja}>
               <label htmlFor="correo-recuperacion">Correo electrónico</label>
+              {/* Si el correo es inválido, aria-describedby enlaza el campo con el mensaje de ErrorSolicitudClave para el lector de pantalla. */}
               <div className={styles.entradaConIcono}>
                 <Mail size={18} aria-hidden="true" />
                 <input

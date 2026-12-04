@@ -24,6 +24,7 @@
   margin: 0;
 }
 
+/* La lista de administradores se arma como filas con espacio uniforme entre cuentas. */
 .cuentas {
   display: grid;
   gap: 12px;
@@ -58,6 +59,7 @@
   font-size: 0.875rem;
 }
 
+/* `width: fit-content` deja a los controles de `<details>` ocupar solo el ancho del texto. */
 .resumenAccion {
   width: fit-content;
   padding-block: 6px;
@@ -92,6 +94,7 @@
   padding-top: 16px;
 }
 
+/* La ficha baja a una columna para que los formularios y el panel de estado conserven espacio. */
 @media (max-width: 850px) {
   .datos {
     grid-template-columns: minmax(0, 1fr);

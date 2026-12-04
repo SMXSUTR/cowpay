@@ -10,6 +10,7 @@
   border-bottom: 1px solid #e6e8ec;
 }
 
+/* Encabezado y contenido comparten un ancho máximo de 1240 px y se centran. clamp limita el espacio lateral al achicar la pantalla. */
 .barra,
 .page {
   width: min(100%, 1240px);
@@ -70,6 +71,7 @@
   color: #246a27;
 }
 
+/* NavCuentaComensal marca la ruta activa con aria-current. El selector cambia el color y el grosor solo de ese enlace. */
 .nav a[aria-current="page"] {
   color: #216324;
   font-weight: 700;
@@ -82,6 +84,7 @@
   margin-left: auto;
 }
 
+/* Cada detalle sirve de punto de partida para ubicar su menú. position relative deja anclar la caja sin mover el resto de la barra. */
 .amigos,
 .notificaciones,
 .perfil {
@@ -150,6 +153,7 @@
   color: #246a27;
 }
 
+/* La caja sale 8 px debajo de su botón. Amigos se alinea a la izquierda; los otros paneles se alinean a la derecha. */
 .menuCuenta {
   position: absolute;
   z-index: 12;
@@ -211,6 +215,7 @@
   background: #f0f1f2;
 }
 
+/* El panel QR distribuye icono, texto flexible y acción en tres columnas. Al abrirlo, la flecha gira y aparece la ayuda. */
 .qr summary {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -278,6 +283,7 @@
   font-size: 0.875rem;
 }
 
+/* En escritorio el catálogo ocupa el espacio libre. La columna lateral de actividad se queda entre 260 y 334 px. */
 .inicio {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(260px, 334px);
@@ -286,6 +292,7 @@
   margin-top: 28px;
 }
 
+/* Al enviar la búsqueda, BuscadorComensal desplaza a esta sección. scroll-margin-top deja 16 px de aire sobre ella. */
 .catalogo {
   min-width: 0;
   scroll-margin-top: 16px;
@@ -350,6 +357,7 @@
   color: #545d54;
 }
 
+/* Si el campo recibe el foco, se dibuja un borde alrededor de todo el buscador, incluida la lupa. */
 .buscador:focus-within {
   outline: 2px solid #2a7d2a;
   outline-offset: -1px;
@@ -374,6 +382,7 @@
   color: #545d54;
 }
 
+/* El buscador del encabezado mide entre 170 y 300 px. En un ancho menor se usa el campo que está dentro de la página. */
 .buscadorBarra {
   width: clamp(170px, 21vw, 300px);
   min-height: 38px;
@@ -392,6 +401,7 @@
   margin: 18px 0 0;
 }
 
+/* La lista de RestaurantesCercanos se acomoda en tres columnas del mismo ancho. minmax(0, 1fr) permite que cada una se haga más estrecha. */
 .restaurantes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -409,6 +419,7 @@
   background: #fff;
 }
 
+/* Se reserva una caja panorámica antes de que llegue la imagen. object-fit: cover la llena recortando lo que sobra. */
 .fotoRestaurante {
   position: relative;
   aspect-ratio: 1.9;
@@ -447,6 +458,7 @@
   gap: 4px;
 }
 
+/* Flex permite que las etiquetas de Google y CowPay bajen de línea juntas con su respectiva estrella. */
 .valoraciones {
   display: flex;
   flex-wrap: wrap;
@@ -485,6 +497,7 @@
   color: #824818;
 }
 
+/* El texto de horario, hijo directo del nombre, se coloca sobre la foto. En móvil vuelve a la misma fila del nombre. */
 .nombreRestaurante > span {
   position: absolute;
   top: 10px;
@@ -509,6 +522,7 @@
   gap: 12px;
 }
 
+/* Este borde y relleno se comparten entre las páginas privadas. Las tarjetas de actividad usan el mismo diseño con menos espacio dentro. */
 .tarjeta {
   margin-top: 24px;
   padding: 24px;
@@ -600,6 +614,7 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* La cuadrícula reparte en dos mitades los botones de ver recibo y volver a pedir. El segundo aparece deshabilitado. */
 .accionesVisita {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -681,6 +696,7 @@
   list-style: none;
 }
 
+/* La miniatura ocupa 44 px, el nombre el espacio que queda y el corazón el ancho de su icono. */
 .listaFavoritos li {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) auto;
@@ -735,6 +751,7 @@
   outline: none;
 }
 
+/* En pantallas anchas, la barra y el logo crecen para repartir mejor los enlaces y el buscador. */
 @media (width > 1080px) {
   .barra {
     width: min(100%, 1328px);
@@ -747,6 +764,7 @@
   }
 }
 
+/* Al bajar a 1080 px, la barra reduce huecos y cambia el buscador del encabezado por el de la página. */
 @media (width <= 1080px) {
   .barra {
     gap: 16px;
@@ -770,6 +788,7 @@
   }
 }
 
+/* La actividad baja del lateral a una fila de tres tarjetas debajo del catálogo. */
 @media (width <= 950px) {
   .inicio {
     grid-template-columns: minmax(0, 1fr);
@@ -781,7 +800,9 @@
   }
 }
 
+/* En móviles y pantallas bajas en horizontal, la navegación pasa a una barra fija inferior con cuatro accesos. */
 @media (width <= 750px), (width <= 960px) and (height <= 500px) and (orientation: landscape) {
+  /* safe-area-inset-bottom reserva el hueco que necesitan la barra fija y el área de gestos de algunos teléfonos. */
   .cuenta {
     padding-bottom: calc(62px + env(safe-area-inset-bottom));
   }
@@ -838,6 +859,7 @@
     padding-block: 24px 24px;
   }
 
+  /* :is reúne varios controles. El margen de desplazamiento deja espacio para que el foco no quede bajo la barra. */
   .page :is(a, button, input, summary) {
     scroll-margin-bottom: calc(70px + env(safe-area-inset-bottom));
   }
@@ -901,6 +923,7 @@
     text-underline-offset: 3px;
   }
 
+  /* En móvil se apilan las tarjetas. Cada restaurante pone la foto cuadrada de 64 px junto a sus datos. */
   .restaurantes,
   .actividad {
     grid-template-columns: minmax(0, 1fr);

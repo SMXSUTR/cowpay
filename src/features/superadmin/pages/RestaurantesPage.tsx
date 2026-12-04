@@ -27,6 +27,7 @@ export function RestaurantesPage({ restaurantes, busqueda, estado }: Restaurante
         </Link>
       </header>
 
+      {/* Los nombres `q` y `estado` coinciden con `searchParams` en la ruta que consulta Prisma. */}
       <form action={ruta} method="get" role="search" aria-label="Filtrar restaurantes"
         className={`${styles.tarjeta} ${styles.filtros}`}>
         <label className={styles.campo}>
@@ -54,6 +55,7 @@ export function RestaurantesPage({ restaurantes, busqueda, estado }: Restaurante
         <div className={styles.resumen}>
           {restaurantes.length} {restaurantes.length === 1 ? "restaurante" : "restaurantes"}
         </div>
+        {/* La vista distingue un catálogo vacío de una búsqueda sin coincidencias. */}
         {restaurantes.length === 0 ? (
           <div className={styles.vacio}>
             <Store size={30} aria-hidden="true" />

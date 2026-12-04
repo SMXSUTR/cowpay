@@ -1,9 +1,15 @@
+# pnpm descarga las dependencias y Next.js vuelve a crear su carpeta al arrancar.
 node_modules
 .next
+
+# Las variables locales pueden contener claves. El ejemplo sí se puede compartir.
 .env*
 !.env.example
+
+# TypeScript y Next.js generan estos archivos al revisar tipos o arrancar.
 *.tsbuildinfo
 next-env.d.ts
 
+# Prisma genera el cliente a partir del esquema. El JSON local puede tener claves de acceso.
 /src/generated/prisma
 .env.superadmins.json

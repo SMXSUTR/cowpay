@@ -20,6 +20,7 @@ export function AbrirCajaPage({ nombreCajero }: AbrirCajaPageProps) {
   // Demostración: la apertura todavía no se guarda en la base de datos.
   function abrirCaja(evento: SubmitEvent<HTMLFormElement>) {
     evento.preventDefault();
+    // Después del envío, abre CuentasPage desde el navegador.
     router.push("/caja/cuentas");
   }
 
@@ -74,6 +75,7 @@ export function AbrirCajaPage({ nombreCajero }: AbrirCajaPageProps) {
         </form>
 
         {/* Quién está abriendo la caja */}
+        {/* El nombre viene de la sesión consultada en /caja/abrir. */}
         <p className={styles.cajero}>Cajero: {nombreCajero}</p>
       </section>
     </main>

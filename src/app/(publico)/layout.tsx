@@ -10,6 +10,7 @@ export default function PublicoLayout({ children }: PublicoLayoutProps) {
   return (
     <div className={styles.layout}>
       <NavPublico />
+      {/* children es la página que Next.js eligió para la URL; el marco de arriba y de abajo se comparte. */}
       <div className={styles.contenido}>{children}</div>
       <FooterPublico />
     </div>

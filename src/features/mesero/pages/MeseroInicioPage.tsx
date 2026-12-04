@@ -21,6 +21,7 @@ export function MeseroInicioPage() {
     <main className={styles.inicio}>
       <h1>¡Hola, Carlos!</h1>
       <p className={styles.parrafo}>Panel de control rápido y estado actual del salón</p>
+      {/* Cada bloque combina el estilo de tarjeta con el color de su estado. */}
       <article className={styles.estadoMesas}>
         <div className={`${styles.mesas} ${styles.libres}`}>
           <span>{mesasLibres}</span>
@@ -59,6 +60,7 @@ export function MeseroInicioPage() {
                 />
               </div>
               <span className={styles.etiquetaDia}>
+                {/* La etiqueta expresa la cantidad. La barra es solo una ayuda visual. */}
                 {dia}: {cantidad}
               </span>
             </div>

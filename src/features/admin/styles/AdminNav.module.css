@@ -6,6 +6,7 @@
 
 /* ---------- 1. Contenedor y variables ---------- */
 
+/* Las propiedades que comienzan con `--` guardan colores que se reutilizan con `var()` dentro del menú. */
 .nav {
   --fondo: #f1f5f9;
   --morado: #7c3aed;
@@ -51,6 +52,7 @@
   text-decoration: none;
 }
 
+/* Este selector resalta al pasar el puntero por un enlace que todavía no lleva la clase de página activa. */
 .enlaces a:not(.activo):hover {
   background: var(--borde);
 }
@@ -64,6 +66,7 @@
 
 /* ---------- 3. Parte de abajo ---------- */
 
+/* El pie agrupa la tarjeta de pagos y el botón de salida debajo de los enlaces. */
 .pie {
   display: flex;
   flex-direction: column;
@@ -171,6 +174,7 @@
     line-height: 1;
   }
 
+  /* `position: fixed` e `inset: 0` cubren la pantalla. El menú cerrado queda fuera de la vista y sin responder al puntero. */
   .enlaces {
     position: fixed;
     inset: 0;
@@ -188,6 +192,7 @@
     transition: transform 280ms ease, opacity 200ms ease, visibility 0s linear 280ms;
   }
 
+  /* React añade esta clase al abrir el menú. La transición desliza el panel hasta su posición visible. */
   .enlacesAbiertos {
     opacity: 1;
     visibility: visible;

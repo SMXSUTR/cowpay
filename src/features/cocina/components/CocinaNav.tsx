@@ -14,6 +14,7 @@ const enlaces = [
 
 // Menú del header. Resalta el enlace de la página en la que está el usuario.
 export function CocinaNav() {
+  // usePathname devuelve la ruta sin lo que aparezca después de ?. Esa parte no cambia el enlace resaltado.
   const rutaActual = usePathname();
 
   return (

@@ -6,6 +6,7 @@ import { Mail } from "lucide-react";
 export function RecuperarPage() {
   return (
     <main className={styles.page}>
+      {/* Esta maqueta deja action vacío. El envío real está en FormularioRecuperacion. */}
       <form className={styles.contenedor} action="">
         <h1 className={styles.formularios}>Solicitar cambio de contraseña</h1>
         <p className={styles.formularios}>

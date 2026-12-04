@@ -30,6 +30,7 @@ export function CocinaHeader({
     <header className={styles.header}>
       <div className={styles.restaurante}>
         <span className={styles.inicial} aria-hidden="true">
+          {/* ?. evita intentar poner en mayúscula la primera letra si el nombre llega vacío. */}
           {nombreRestaurante[0]?.toUpperCase()}
         </span>
         <div>

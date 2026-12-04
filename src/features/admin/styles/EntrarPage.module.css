@@ -11,6 +11,7 @@
   color: var(--texto);
 }
 
+/* El degradado es la primera capa de fondo y oscurece la foto que viene detrás. */
 .imagen {
   background:
     linear-gradient(145deg, rgb(15 23 42 / 55%), rgb(15 23 42 / 35%)),
@@ -25,6 +26,7 @@
   background: #f6f8fb;
 }
 
+/* El formulario ocupa el ancho disponible hasta 448 px. `clamp` ajusta el relleno entre dos límites. */
 .tarjeta {
   width: 100%;
   max-width: 448px;
@@ -56,6 +58,7 @@
   line-height: 1.5;
 }
 
+/* La regla para pantallas pequeñas oculta la foto y retira el borde y la sombra del formulario. */
 @media (max-width: 768px) {
   .pagina {
     grid-template-columns: minmax(0, 1fr);

@@ -5,6 +5,7 @@ import styles from "../styles/InicioCajaPage.module.css";
 export function InicioCajaPage() {
   return (
     <main className={styles.page}>
+      {/* El layout de /caja aporta el encabezado. Aquí irá el contenido del resumen. */}
       <h1>Resumen de caja</h1>
       <p>Responsable: Santiago Evanz</p>
       <p>Aquí mostraremos: resumen de caja</p>

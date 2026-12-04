@@ -16,8 +16,10 @@ function normalizar(texto: string) {
 
 export function RestaurantesCercanos() {
   const { busqueda } = useBusquedaComensal();
+  // Este estado solo controla cuántas tarjetas se ven en móvil; el término buscado vive en BusquedaComensal.
   const [mostrarTodos, setMostrarTodos] = useState(false);
   const texto = normalizar(busqueda);
+  // El filtro compara la búsqueda contra un texto que reúne nombre, cocina y plato de cada ejemplo.
   const resultados = restaurantesDemo.filter(({ nombre, cocina, plato }) =>
     normalizar(`${nombre} ${cocina} ${plato}`).includes(texto),
   );
@@ -56,6 +58,7 @@ export function RestaurantesCercanos() {
         {resultados.map(({ nombre, cocina, imagen, distancia, google, cowpay, horario, cierre }) => (
           <li key={nombre} className={styles.restaurante}>
             <div className={styles.fotoRestaurante}>
+              {/* fill hace que la foto llene su caja; sizes indica el ancho que tendrá en pantalla para que Next.js elija qué tamaño descargar. */}
               <Image
                 src={imagen}
                 alt=""

@@ -4,6 +4,7 @@ import "dotenv/config";
 import { defineConfig } from "prisma/config";
 
 export default defineConfig({
+  // Los comandos de Prisma leen aquí los modelos y encuentran el historial SQL.
   schema: "prisma/schema.prisma",
   migrations: {
     path: "prisma/migrations",

@@ -9,6 +9,7 @@ type FormularioRestauranteProps = {
 
 // La misma vista sirve para alta y edición. La ruta entrega la acción del servidor y los datos iniciales.
 export function FormularioRestaurante({ guardar, faltanCampos, restaurante }: FormularioRestauranteProps) {
+  // `action={guardar}` envía nombre y NIT al servidor. `defaultValue` carga los datos existentes en la ficha de edición.
   return (
     <form action={guardar} className={`${styles.tarjeta} ${styles.panel}`}>
       <fieldset className={styles.grupo}>
@@ -35,6 +36,7 @@ export function FormularioRestaurante({ guardar, faltanCampos, restaurante }: Fo
         </div>
       </fieldset>
 
+      {/* La ruta activa esta alerta cuando la validación del servidor devuelve el error de campos incompletos. */}
       {faltanCampos && <p className={styles.error} role="alert">Completa el nombre y el NIT.</p>}
 
       <footer className={styles.acciones}>

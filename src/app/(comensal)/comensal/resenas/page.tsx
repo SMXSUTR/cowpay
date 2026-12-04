@@ -3,6 +3,7 @@ import { ResenasPage } from "../../../../features/comensal/pages/ResenasPage";
 import { requerirSesionComensal } from "../../../../server/auth/comensal";
 
 export default async function Page() {
+  // La sesión determina si puede abrirse la ruta. ResenasPage aún no recibe ni carga registros del usuario.
   await requerirSesionComensal();
   return <ResenasPage />;
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import styles from "../styles/ComensalNav.module.css";
 
 export function ComensalNav() {
+  // next/link mantiene estos accesos en el router de Next.js. Los segmentos de mesa son constantes incluso si la pantalla abierta pertenece a otra URL.
   return (
     <nav className={styles.nav} aria-label="Navegación de Comensal">
       <Link href="/r/arepique/mesa/AX7K2">Entrada de mesa</Link>
